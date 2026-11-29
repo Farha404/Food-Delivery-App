@@ -1,0 +1,6 @@
+.auth{min-height:80vh;display:grid;grid-template-columns:1fr 1fr}
+.auth__side{background:var(--primary);color:var(--primary-text);display:grid;place-content:center;padding:var(--space-5)}
+.auth__form{display:grid;place-content:center;padding:var(--space-5)}
+.auth__form form{width:380px;max-width:100%}
+.auth__form h1{margin-bottom:var(--space-3)}
+@media(max-width:800px){.auth{grid-template-columns:1fr}.auth__side{display:none}}

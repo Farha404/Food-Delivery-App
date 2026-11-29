@@ -1,0 +1,3 @@
+.footer{background:var(--bg-alt);padding:var(--space-5);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--space-4);border-top:1px solid var(--border)}
+.footer h4{margin-bottom:var(--space-2)}
+.footer li{margin-bottom:8px;color:var(--text-muted)}
