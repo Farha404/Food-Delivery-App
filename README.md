@@ -21,3 +21,11 @@ Express already serves ../frontend statically. Only `frontend/js/core/api.js` ch
 ## Conventions
 kebab-case files, BEM class names, no hex codes outside tokens.css, one JS file per page.
 Git: main <- dev <- feature/*, merge by PR.
+
+figma values for the landing page
+
+1280x785
+245x373 (4 images)
+471x438
+451x317
+663x467 (2 images)
