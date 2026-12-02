@@ -1,31 +1,131 @@
-/* ALL design values live here. Fill from Figma Inspect panel. */
 :root {
-  --page-width: 1440px;        /* TODO-FIGMA: exact frame width */
-  --page-height-min: 4000px;   /* TODO-FIGMA: exact frame height */
-  --font-body: "Inter", system-ui, sans-serif;      /* TODO-FIGMA */
-  --font-heading: "Inter", system-ui, sans-serif;   /* TODO-FIGMA */
-  --radius-sm: 8px; --radius-md: 16px; --radius-lg: 24px;  /* TODO-FIGMA */
-  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 40px; --space-5: 80px;
+
+   /* Page Dimensions */
+  --page-width: 1280px;        
+  --page-height-min: 4888px;  
+    
+   /* Typography */
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Manrope",  sans-serif;
+  --font-logo: "Playfair Display SC", serif;
+  --font-nav: "EB Garamond", serif;
+
+   /*----Weight----*/
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+   /* Font sizes */
+  --fs-title: 28px;
+  --fs-heading: 26px;
+  --fs-body: 16px;
+  --lh-body: 31.37px;
+
+
+   /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;  
+
+  /*Spacing :for another pages not landing*/
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 80px;
 }
+
+/*----------Light theme--------*/
 :root, [data-theme="light"] {
-  --bg: #ffffff;        /* TODO-FIGMA */
-  --bg-alt: #f6f6f6;    /* TODO-FIGMA */
-  --surface: #ffffff;
-  --text: #1a1a1a;      /* TODO-FIGMA */
-  --text-muted: #666666;
-  --primary: #e4572e;   /* TODO-FIGMA */
-  --primary-text: #ffffff;
-  --border: #e5e5e5;
+
+  /*----for all pages----*/
+  --bg: #F7F7F7;    /*background color*/
+  --bg-alt: #FFFFFF;   
+  --surface: #FFFFFF;
+  --text: #1D1D1D;     
+  --text-muted: #1D1D1D8F;
+  --text-light: #9E9D9D;
+  --primary: #FFA600;
+  --primary-text: #1D1D1D;
+  --border: #E5E5E5;
   --shadow: 0 4px 16px rgba(0,0,0,.08);
+
+  /*----Hero----*/
+  --hero-text: #FFFFFF;
+  --hero-btn-bg:#ffffff;        /*hero background for bottons*/
+  --hero-btn-text:#23262D; /* like book now button and each has a hero background */
+  --navbar-border:#FFFFFF24;
+
+  /*-----Body-----*/
+
+  --section-label:#FFA600;     /* heading of every section "About us ,food menu ,services,..... "*/
+  --badge-border:#FFC964;        /* border color for the content in the body  */
+  --badge-text: #2C2C2C;         /*text inside the badge border*/
+  --accordion-bg:#78787817;    /*bg color for popular questions user ask and the answer*/
+  --review-card-bg: #1D1D1D08; /* background for cards like what customer says about us*/
+  --slider-control: #1D1D1D;
+
+/*----call-to-action-----*/
+--cta-bg:#1D1D1D1A;/*background*/
+--cta-btn-bg:#1D1D1D; /*like botton contact us*/
+--cta-btn-text:#FFFFFF; 
+
+/*----Footer-----*/
+--footer-bg:#FFFFFF;  /* footer background*/
+--footer-text:#393C42;
+
+/*----Copyright bar---- */
+--copyright-bg:#23262D; /*background for copyright bar*/
+--copyright-text:#CFCFCF;
+--social-bg:#FFFFFF;
+--social-icon:#23262D;
+
 }
-[data-theme="dark"] {
-  --bg: #121212;        /* TODO-FIGMA */
-  --bg-alt: #1c1c1c;
-  --surface: #1e1e1e;
-  --text: #f2f2f2;
-  --text-muted: #a0a0a0;
-  --primary: #ff6b3d;
-  --primary-text: #121212;
+
+
+/*----------Dark theme--------*/
+[data-theme="dark"] {  
+
+  /*----for all pages----*/
+  --bg: #23262D;    /*background color*/
+  --bg-alt: #1C1C1C;   
+  --surface: #1E1E1E;
+  --text: #FFFFFF;     
+  --text-muted: #FFFFFF8F;
+  --text-light: #FFFFFF;
+  --primary: #FFA600;
+  --primary-text: #1D1D1D;
   --border: #333333;
   --shadow: 0 4px 16px rgba(0,0,0,.5);
+
+  /*----Hero----*/
+  --hero-text: #FFFFFF;
+  --hero-btn-bg:#ffffff;        /*hero background for bottons*/
+  --hero-btn-text:#23262D; /* like book-now button  */
+  --navbar-border:#FFFFFF24;
+
+  /*-----Body-----*/
+
+  --section-label:#FFA600;     /* heading of every section "About us ,food menu ,services,..... "*/
+  --badge-border:#FFC964;        /* border color for the content in the body  */
+  --badge-text: #FFFFFF;         /*text inside the badge border*/
+  --accordion-bg:#FFFFFF17;    /*bg color for popular questions user ask and the answer*/
+  --review-card-bg: #FFFFFF3D; /* background for cards like what customer says about us*/
+  --slider-control: #FFFFFF;
+
+ /*----call-to-action-----*/
+ --cta-bg:#FFFFFF1A;/*background*/
+ --cta-btn-bg:#FFFFFF; /*like botton contact us*/
+ --cta-btn-text:#000000; 
+
+ /*----Footer-----*/
+ --footer-bg:#FFFFFF;  /* footer background*/
+ --footer-text:#393C42;
+
+ /*----Copyright bar---- */
+ --copyright-bg:#23262D; /*background for copyright bar*/
+ --copyright-text:#CFCFCF;
+ --social-bg:#FFFFFF;
+ --social-icon:#23262D;
 }
