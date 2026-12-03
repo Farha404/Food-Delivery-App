@@ -1,5 +1,238 @@
-.wrap{max-width:1200px;margin:0 auto;padding:var(--space-4) var(--space-3)}
-.about-hero{padding:var(--space-5);text-align:center;background:var(--bg-alt)}
-.stats{display:flex;justify-content:center;gap:var(--space-5);padding:var(--space-4)}
-.stats strong{display:block;font-size:36px;color:var(--primary)}
-.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--space-3)}
+/* ---------- Shared helpers ---------- */
+.about-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+}
+
+.about-section {
+  padding: var(--space-5) 0;
+}
+
+/* Alternate the background between sections */
+.about-hero,
+.about-steps,
+.about-team {
+  background: var(--bg-alt);
+}
+
+.about-muted {
+  color: var(--text-muted);
+}
+
+.about-label {
+  margin-bottom: var(--space-1);
+  color: var(--section-label);
+  font-size: 14px;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about h2 {
+  margin-bottom: var(--space-2);
+  font-size: clamp(26px, 4vw, 36px);
+}
+
+.about-heading {
+  max-width: 640px;
+  margin: 0 auto var(--space-4);
+  text-align: center;
+}
+
+/* ---------- Hero ---------- */
+.about-hero {
+  padding: var(--space-5) var(--space-3);
+  text-align: center;
+}
+
+.about-badge {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  padding: 6px 16px;
+  border: 1px solid var(--badge-border);
+  border-radius: 99px;
+  color: var(--badge-text);
+  font-size: 14px;
+}
+
+.about-hero h1 {
+  max-width: 800px;
+  margin: 0 auto var(--space-2);
+  font-size: clamp(32px, 6vw, 52px);
+}
+
+.about-hero__text {
+  max-width: 600px;
+  margin: 0 auto var(--space-3);
+  color: var(--text-muted);
+}
+
+/* ---------- Our story ---------- */
+.about-story__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.about-story__img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.about-story__text {
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.about-story__text + .about-story__text {
+  margin-top: var(--space-2);
+}
+
+/* ---------- Cards (steps and team) ---------- */
+.about-card,
+.team-card {
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.about-card h3 {
+  margin-bottom: var(--space-1);
+  font-size: 20px;
+}
+
+/* ---------- How it works ---------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.step__num {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-text);
+  font-weight: var(--fw-bold);
+}
+
+/* ---------- Stats ---------- */
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 5vw, 44px);
+}
+
+/* Small accent bar above each number (the number itself stays high-contrast) */
+.stat strong::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin: 0 auto var(--space-1);
+  border-radius: 2px;
+  background: var(--primary);
+}
+
+/* ---------- Team ---------- */
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-3);
+}
+
+.team-card {
+  text-align: center;
+}
+
+.team-card__avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--space-2);
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-text);
+  font-family: var(--font-heading);
+  font-size: 22px;
+}
+
+.team-card h3 {
+  margin-bottom: 4px;
+  font-size: 18px;
+}
+
+.team-card p {
+  font-size: 14px;
+}
+
+/* ---------- Call to action ---------- */
+.about-cta__box {
+  padding: var(--space-5) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--cta-bg);
+  text-align: center;
+}
+
+.about-cta__box p {
+  max-width: 520px;
+  margin: 0 auto var(--space-3);
+  color: var(--text-muted);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 800px) {
+  .about-section {
+    padding: var(--space-4) 0;
+  }
+
+  .about-hero {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .about-story__grid,
+  .steps,
+  .stats__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Team: 2 cards per row instead of 10 full-width cards */
+  .team {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2);
+  }
+
+  .team-card {
+    padding: var(--space-2);
+  }
+
+  .team-card__avatar {
+    width: 52px;
+    height: 52px;
+    font-size: 18px;
+  }
+
+  .about-cta__box {
+    padding: var(--space-4) var(--space-2);
+  }
+}
