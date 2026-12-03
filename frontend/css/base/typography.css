@@ -1,4 +1,33 @@
-body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.5}
-h1,h2,h3,h4{font-family:var(--font-heading);line-height:1.2}
-h1{font-size:48px} h2{font-size:36px} h3{font-size:24px}
-.muted{color:var(--text-muted)}
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading, 1.2);
+}
+
+h1 {
+  font-size: var(--fs-h1, 48px);
+}
+
+h2 {
+  font-size: var(--fs-title);
+}
+
+h3 {
+  font-size: var(--fs-heading);
+}
+
+.muted {
+  color: var(--text-muted);
+}
