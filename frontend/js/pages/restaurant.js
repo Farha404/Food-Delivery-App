@@ -3,21 +3,101 @@ import { api } from '../core/api.js';
 import { cart } from '../core/cart.js';
 import { $, $$, esc, param } from '../utils/dom.js';
 import { money } from '../utils/format.js';
-await initLayout();
-const id = param('id');
-const [r, menu] = await Promise.all([api.getRestaurant(id), api.getMenu(id)]);
-if (!r) { $('#content').innerHTML = '<p class="empty">Restaurant not found. <a href="/pages/restaurants.html">Browse restaurants</a></p>'; }
-else {
-  document.title = `${r.name} - Foodly`;
-  $('#head').innerHTML = `<img src="${r.image}" alt=""><div><h1>${esc(r.name)}</h1>
-    <p class="muted">${esc(r.cuisine)} - &#9733; ${r.rating} - ${r.etaMin} min</p></div>`;
-  $('#menu').innerHTML = menu.map((m) => `
-    <div class="menu-item"><img src="${m.image}" alt="">
-      <div class="menu-item__info"><h3>${esc(m.name)}</h3><p class="muted">${esc(m.description)}</p></div>
-      <strong>${money(m.price)}</strong><button class="btn btn--primary" data-id="${m.id}">Add</button></div>`).join('');
-  $$('#menu button').forEach((b) => b.addEventListener('click', () => {
-    const m = menu.find((x) => x.id == b.dataset.id);
-    cart.add({ id: m.id, name: m.name, price: m.price, image: m.image, restaurantId: r.id });
-    b.textContent = 'Added'; setTimeout(() => (b.textContent = 'Add'), 900);
-  }));
+
+async function showPage() {
+  await initLayout();
+
+  const id = param('id');
+  const restaurant = await api.getRestaurant(id);
+  if (!restaurant) {
+    showNotFound();
+    return;
+  }
+
+  const menu = await api.getMenu(id);
+  document.title = `${restaurant.name} - Foodly`;
+  showHeader(restaurant);
+  showMenu(menu, restaurant);
 }
+
+function showNotFound() {
+  $('#content').innerHTML = `
+    <p class="empty">
+      Restaurant not found.
+      <a href="/pages/restaurants.html">Browse restaurants</a>
+    </p>`;
+}
+
+function showHeader(restaurant) {
+  $('#head').innerHTML = `
+    <img src="${esc(restaurant.image)}" alt="${esc(restaurant.name)}">
+    <div>
+      <h1>${esc(restaurant.name)}</h1>
+      <p class="muted">${esc(restaurant.cuisine)} - ★ ${restaurant.rating} - ${restaurant.etaMin} min</p>
+    </div>`;
+}
+
+function showMenu(menu, restaurant) {
+  if (menu.length === 0) {
+    $('#menu').innerHTML = '<p class="empty">No menu items available yet.</p>';
+    return;
+  }
+
+  const groups = {};
+  menu.forEach((item) => {
+    const name = item.category || 'Menu';
+    if (!groups[name]) groups[name] = [];
+    groups[name].push(item);
+  });
+
+  let html = '';
+  Object.keys(groups).forEach((name) => {
+    if (name !== 'Menu') {
+      html += `<h3 class="menu-category">${esc(name)}</h3>`;
+    }
+    groups[name].forEach((item) => {
+      html += menuItemHtml(item);
+    });
+  });
+  $('#menu').innerHTML = html;
+
+  addCartButtons(menu, restaurant);
+}
+
+function menuItemHtml(item) {
+  return `
+    <div class="menu-item">
+      <img src="${esc(item.image)}" alt="${esc(item.name)}">
+      <div class="menu-item__info">
+        <h4>${esc(item.name)}</h4>
+        <p class="muted">${esc(item.description)}</p>
+      </div>
+      <strong>${money(item.price)}</strong>
+      <button class="btn btn--primary" data-id="${item.id}">Add</button>
+    </div>`;
+}
+
+function addCartButtons(menu, restaurant) {
+  $$('#menu button').forEach((button) => {
+    button.addEventListener('click', () => {
+      const item = menu.find((m) => m.id === Number(button.dataset.id));
+
+      cart.add({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        image: item.image,
+        restaurantId: restaurant.id,
+      });
+
+      button.textContent = 'Added';
+      button.disabled = true;
+      setTimeout(() => {
+        button.textContent = 'Add';
+        button.disabled = false;
+      }, 900);
+    });
+  });
+}
+
+showPage();
