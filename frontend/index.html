@@ -70,7 +70,13 @@
 
   <script type="module">
     import { initLayout } from '/js/core/components.js';
-    initLayout();
+    import { initAccordion } from '/js/pages/landing/accordion.js';
+    import { initTestimonials } from '/js/pages/landing/testimonials.js';
+
+    await initLayout();
+
+    initAccordion();
+    initTestimonials();
   </script>
 
 </body>
