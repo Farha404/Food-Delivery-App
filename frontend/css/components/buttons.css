@@ -1,5 +1,62 @@
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:var(--radius-sm);font-weight:600;border:1px solid transparent;transition:opacity .15s}
-.btn--primary{background:var(--primary);color:var(--primary-text)}
-.btn--outline{border-color:var(--border);background:transparent}
-.btn--block{width:100%}
-.btn:hover{opacity:.88}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--btn-padding-y, 10px) var(--btn-padding-x, var(--space-3));
+  border-radius: var(--btn-radius, var(--radius-sm));
+  font-family: var(--font-body);
+  font-size: var(--fs-btn, var(--fs-body));
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn--hero {
+  background-color: var(--hero-btn-bg);
+  color: var(--hero-btn-text);
+}
+
+.btn--primary {
+  background-color: var(--primary);
+  color: var(--primary-text);
+}
+
+.btn--secondary {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn:hover {
+  opacity: 0.88;
+}
+
+.btn:active {
+  transform: translateY(1px);
+  opacity: 0.94;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .btn {
+    padding: var(--btn-padding-y-mobile, var(--space-1)) var(--btn-padding-x-mobile, var(--space-2)); /* TODO: confirm from Figma */
+  }
+}
