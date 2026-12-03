@@ -1,22 +1,67 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Log in - Foodly</title>
-<script type="module" src="/js/core/theme.js"></script>
-<link rel="stylesheet" href="/css/base/tokens.css"><link rel="stylesheet" href="/css/base/reset.css"><link rel="stylesheet" href="/css/base/typography.css">
-<link rel="stylesheet" href="/css/components/buttons.css"><link rel="stylesheet" href="/css/components/navbar.css"><link rel="stylesheet" href="/css/components/footer.css">
-<link rel="stylesheet" href="/css/components/cards.css"><link rel="stylesheet" href="/css/components/forms.css">
-<link rel="stylesheet" href="/css/pages/auth.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Log in - Foodly</title>
+  <script type="module" src="/js/core/theme.js"></script>
+  <link rel="stylesheet" href="/css/base/tokens.css">
+  <link rel="stylesheet" href="/css/base/reset.css">
+  <link rel="stylesheet" href="/css/base/typography.css">
+  <link rel="stylesheet" href="/css/components/buttons.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+  <link rel="stylesheet" href="/css/components/footer.css">
+  <link rel="stylesheet" href="/css/components/forms.css">
+  <link rel="stylesheet" href="/css/pages/auth.css">
 </head>
+
 <body>
-<div id="navbar"></div>
-<main class="auth"><div class="auth__side"><h1>Welcome back</h1><p>Log in to track your orders.</p></div>
-<div class="auth__form"><form id="form" novalidate><h2>Log in</h2>
-<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><span class="field__error"></span></div>
-<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password"><span class="field__error"></span></div>
-<button class="btn btn--primary btn--block">Log in</button><p class="muted" style="margin-top:16px">New here? <a href="/pages/register.html">Create an account</a></p></form></div></main>
-<div id="footer"></div>
-<script type="module" src="/js/pages/login.js"></script>
+  <div id="navbar"></div>
+
+  <main class="auth">
+    <section class="auth__side">
+      <h1>Welcome back</h1>
+      <p>Log in to track your orders and reorder your favorites.</p>
+      <ul class="auth__perks">
+        <li>Track every order live</li>
+        <li>Save your favorite restaurants</li>
+        <li>Checkout in a few taps</li>
+      </ul>
+    </section>
+
+    <section class="auth__form">
+      <form id="form" novalidate>
+        <h2>Log in</h2>
+        <p class="muted auth__intro">Enter your email and password to continue.</p>
+
+        <div class="form__alert" role="alert" hidden></div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"
+            aria-describedby="email-error">
+          <span class="field__error" id="email-error" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="field__control">
+            <input id="password" name="password" type="password" autocomplete="current-password"
+              placeholder="Your password" aria-describedby="password-error">
+            <button type="button" class="field__toggle" aria-label="Show password">Show</button>
+          </div>
+          <span class="field__error" id="password-error" aria-live="polite"></span>
+        </div>
+
+        <button id="submit" type="submit" class="btn btn--primary btn--block">Log in</button>
+        <p class="muted auth__switch">New here? <a href="/pages/register.html">Create an account</a></p>
+      </form>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <script type="module" src="/js/pages/login.js"></script>
 </body>
+
 </html>
