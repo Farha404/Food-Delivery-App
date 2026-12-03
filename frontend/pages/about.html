@@ -1,23 +1,115 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>About - Foodly</title>
-<script type="module" src="/js/core/theme.js"></script>
-<link rel="stylesheet" href="/css/base/tokens.css"><link rel="stylesheet" href="/css/base/reset.css"><link rel="stylesheet" href="/css/base/typography.css">
-<link rel="stylesheet" href="/css/components/buttons.css"><link rel="stylesheet" href="/css/components/navbar.css"><link rel="stylesheet" href="/css/components/footer.css">
-<link rel="stylesheet" href="/css/components/cards.css"><link rel="stylesheet" href="/css/components/forms.css">
-<link rel="stylesheet" href="/css/pages/about.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About - Foodly</title>
+
+  <script type="module" src="/js/core/theme.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Playfair+Display+SC:wght@400;700&display=swap">
+
+  <link rel="stylesheet" href="/css/base/tokens.css">
+  <link rel="stylesheet" href="/css/base/reset.css">
+  <link rel="stylesheet" href="/css/base/typography.css">
+  <link rel="stylesheet" href="/css/components/buttons.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+  <link rel="stylesheet" href="/css/components/footer.css">
+  <link rel="stylesheet" href="/css/pages/about.css">
 </head>
 <body>
-<div id="navbar"></div>
-<main>
-<section class="about-hero"><h1>We bring local kitchens to your door</h1><p class="muted">Foodly connects hungry people with restaurants across Alexandria.</p></section>
-<section class="stats"><div><strong>200+</strong>restaurants</div><div><strong>30 min</strong>average delivery</div><div><strong>50k</strong>orders delivered</div></section>
-<section class="wrap"><h2>Meet the team</h2><div class="team" style="margin-top:24px">
-<div class="card card__body"><h3>Team member</h3><p class="muted">Role</p></div><div class="card card__body"><h3>Team member</h3><p class="muted">Role</p></div><div class="card card__body"><h3>Team member</h3><p class="muted">Role</p></div></div></section>
-</main>
-<div id="footer"></div>
-<script type="module" src="/js/pages/about.js"></script>
+
+  <div id="navbar"></div>
+
+  <main class="about">
+
+    <!-- Hero -->
+    <section class="about-hero">
+      <span class="about-badge">About Foodly</span>
+      <h1>We bring local kitchens to your door</h1>
+      <p class="about-hero__text">Foodly connects hungry people with restaurants across Alexandria, so a good meal is only a few taps away.</p>
+      <a class="btn btn--primary" href="/pages/restaurants.html">Browse restaurants</a>
+    </section>
+
+    <!-- Our story -->
+    <section class="about-section about-story">
+      <div class="about-wrap about-story__grid">
+        <img class="about-story__img" src="/assets/images/image_8.jpg" width="663" height="467"
+             alt="A Foodly rider delivering an order on a rainy evening">
+        <div>
+          <p class="about-label">Our story</p>
+          <h2>Good food shouldn't be hard to get</h2>
+          <p class="about-story__text">Foodly started with a simple idea: the best food in the city should reach you hot, fast and without the hassle. We work with local kitchens, from koshary shops to sushi bars, and make ordering as easy as a few taps.</p>
+          <p class="about-story__text">Our riders take care of the delivery, so you can stay where you are and the kitchens can focus on what they do best: cooking.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="about-section about-steps">
+      <div class="about-wrap">
+        <header class="about-heading">
+          <p class="about-label">How it works</p>
+          <h2>Three steps to your meal</h2>
+        </header>
+        <ol class="steps">
+          <li class="about-card">
+            <span class="step__num">1</span>
+            <h3>Pick a restaurant</h3>
+            <p class="about-muted">Browse local restaurants and open the menu of the one that looks good.</p>
+          </li>
+          <li class="about-card">
+            <span class="step__num">2</span>
+            <h3>Fill your cart</h3>
+            <p class="about-muted">Add what you like, change the quantities and review your order.</p>
+          </li>
+          <li class="about-card">
+            <span class="step__num">3</span>
+            <h3>Enjoy at your door</h3>
+            <p class="about-muted">A rider brings your food straight to you while it is still hot.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="about-section about-stats">
+      <div class="about-wrap stats__grid">
+        <div class="stat"><strong>200+</strong><span class="about-muted">Restaurants</span></div>
+        <div class="stat"><strong>30 min</strong><span class="about-muted">Average delivery</span></div>
+        <div class="stat"><strong>50k</strong><span class="about-muted">Orders delivered</span></div>
+      </div>
+    </section>
+
+    <!-- Team (cards are built by js/pages/about.js) -->
+    <section class="about-section about-team">
+      <div class="about-wrap">
+        <header class="about-heading">
+          <p class="about-label">Our team</p>
+          <h2>Meet the team</h2>
+          <p class="about-muted">Built by 10 students at the Faculty of Computers and Data Science, Alexandria University.</p>
+        </header>
+        <div class="team" id="team-grid"></div>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="about-section about-cta">
+      <div class="about-wrap">
+        <div class="about-cta__box">
+          <h2>Hungry? We've got you.</h2>
+          <p>Find something you love from the restaurants near you.</p>
+          <a class="btn btn--primary" href="/pages/restaurants.html">Order now</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script type="module" src="/js/pages/about.js"></script>
 </body>
 </html>

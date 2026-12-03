@@ -1,12 +1,53 @@
-import { initLayout } from '../core/components.js';
-import { api } from '../core/api.js';
-import { storage } from '../core/storage.js';
-import { rules, validateForm } from '../utils/validators.js';
-import { $ } from '../utils/dom.js';
+import { initLayout } from "../core/components.js";
+import { api } from "../core/api.js";
+import { storage } from "../core/storage.js";
+import {
+  rules,
+  validateForm,
+  attachLiveValidation,
+  showFormError,
+  initPasswordToggles,
+} from "../utils/validators.js";
+import { $, param } from "../utils/dom.js";
+
 await initLayout();
-$('#form').addEventListener('submit', async (e) => {
+
+// Already logged
+if (storage.getUser()) location.replace("/index.html");
+
+// Only allow redirects inside our own site
+const next = param("next");
+const target =
+  next && next.startsWith("/") && !next.startsWith("//") ? next : "/index.html";
+
+const form = $("#form");
+const submitBtn = $("#submit");
+const schema = {
+  email: [rules.required, rules.email],
+  password: [rules.required],
+};
+
+attachLiveValidation(form, schema);
+initPasswordToggles(form);
+
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (!validateForm(e.target, { email: [rules.required, rules.email], password: [rules.required] })) return;
-  const { token, user } = await api.login({ email: e.target.email.value, password: e.target.password.value });
-  storage.set('token', token); storage.setUser(user); location.href = '/index.html';
+  showFormError(form, "");
+  if (!validateForm(form, schema)) return;
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Logging in...";
+  try {
+    const { token, user } = await api.login({
+      email: form.email.value.trim(),
+      password: form.password.value,
+    });
+    storage.set("token", token);
+    storage.setUser(user);
+    location.href = target;
+  } catch (err) {
+    showFormError(form, err.message || "Could not log in. Please try again.");
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Log in";
+  }
 });

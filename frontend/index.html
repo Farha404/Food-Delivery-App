@@ -30,10 +30,31 @@
 
   <div id="navbar"></div>
 
-  <div class="page">
-    <main>
+  <main>
 
-      <section id="hero"></section>
+    <section id="hero">
+      <div class="hero">
+        <img
+          class="hero__bg"
+          src="/assets/images/image_1.jpg"
+          alt="Overhead spread of fresh dishes including pizza, burgers, sushi, pasta, curry, and fruit bowls"
+          width="1280"
+          height="785"
+        >
+        <div class="hero__overlay" aria-hidden="true"></div>
+        <div class="hero__content">
+          <h1 class="hero__title">Craving Something Delicious? Get It Delivered, Anywhere</h1>
+          <p class="hero__subtitle">Discover Top Restaurants That Combine Fresh Taste, Fast Delivery, And Unforgettable Meals</p>
+        </div>
+        <a class="hero__scroll" href="#who-we-are" aria-label="Scroll down to next section">
+          <svg class="hero__chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <div class="page">
       <section id="who-we-are"></section>
       <section id="gallery"></section>
       <section id="features"></section>
@@ -41,9 +62,9 @@
       <section id="testimonials"></section>
       <section id="explore"></section>
       <section id="cta"></section>
+    </div>
 
-    </main>
-  </div>
+  </main>
 
   <div id="footer"></div>
 
