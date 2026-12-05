@@ -1,3 +1,117 @@
-.footer{background:var(--bg-alt);padding:var(--space-5);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--space-4);border-top:1px solid var(--border)}
-.footer h4{margin-bottom:var(--space-2)}
-.footer li{margin-bottom:8px;color:var(--text-muted)}
+/* Footer - shared on every page. Colors come from tokens.css (same in both themes). */
+
+.footer {
+  width: 100%;
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+}
+
+.footer__main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.2fr;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: 64px var(--space-5); /* TODO: confirm from Figma */
+}
+
+.footer__logo {
+  font-family: var(--font-logo);
+  font-size: var(--fs-title);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.footer__about {
+  max-width: 320px;
+  margin-top: var(--space-2);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+.footer__title {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: var(--fw-bold);
+}
+
+.footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer__link:hover {
+  color: var(--primary);
+}
+
+.footer__contact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer__contact img {
+  flex-shrink: 0;
+}
+
+/* Dark bar at the bottom: copyright text + social icons */
+.footer__bottom {
+  background-color: var(--copyright-bg);
+  color: var(--copyright-text);
+}
+
+.footer__bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-5); /* TODO: confirm from Figma */
+}
+
+.footer__copyright {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.footer__social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--social-bg);
+  color: var(--social-icon);
+  transition: opacity 0.15s ease;
+}
+
+.footer__social-link:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .footer__main {
+    grid-template-columns: 1fr 1fr;
+    padding: var(--space-4) var(--space-3);
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+  .footer__bottom-inner {
+    flex-direction: column;
+    padding: var(--space-3);
+  }
+}

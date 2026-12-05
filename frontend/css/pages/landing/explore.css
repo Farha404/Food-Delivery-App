@@ -1,0 +1,122 @@
+/* Explore Our Exclusive Service - slider with side previews */
+
+#explore {
+  width: 100%;
+  padding: 100px 0; /* TODO: confirm from Figma */
+  background: var(--bg);
+  color: var(--text);
+}
+
+.explore {
+  text-align: center;
+}
+
+.explore__label {
+  margin: 0 0 12px;
+  color: var(--section-label);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 2px;
+}
+
+.explore__title {
+  margin: 0 0 40px;
+  font-size: 36px;
+  font-weight: var(--fw-semibold);
+}
+
+/* The viewport is full width so the neighbours of the centered slide peek out */
+.explore__viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.explore__track {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.5s ease;
+}
+
+.explore__slide {
+  position: relative;
+  flex: 0 0 663px;      /* image size from Figma: 663 x 467 */
+  width: 663px;
+  max-width: calc(100vw - 48px);
+  height: 467px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  opacity: 0.4;
+  cursor: pointer;
+  transition: opacity 0.5s ease;
+}
+
+.explore__slide.is-active {
+  opacity: 1;
+  cursor: default;
+}
+
+.explore__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.explore__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 48px var(--space-3) var(--space-3);
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-bold);
+  text-align: left;
+}
+
+.explore__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.explore__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--slider-control);
+  transition: opacity 0.15s ease;
+}
+
+.explore__arrow:hover {
+  opacity: 0.7;
+}
+
+.explore__arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.explore__dots {
+  display: flex;
+  gap: 8px;
+}
+
+.explore__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--slider-control);
+  opacity: 0.25;
+  transition: opacity 0.2s ease;
+}
+
+.explore__dot.is-active {
+  opacity: 1;
+}

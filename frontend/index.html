@@ -60,8 +60,50 @@
       <section id="features"></section>
       <section id="accordion"></section>
       <section id="testimonials"></section>
-      <section id="explore"></section>
-      <section id="cta"></section>
+      <section id="explore">
+        <div class="explore">
+          <p class="explore__label">OUR SERVICES</p>
+          <h2 class="explore__title">Explore Our Exclusive Service</h2>
+
+          <div class="explore__viewport">
+            <div class="explore__track">
+              <figure class="explore__slide">
+                <img class="explore__img" src="/assets/images/image_8.jpg" alt="Fresh meals ready for delivery" width="663" height="467">
+                <figcaption class="explore__caption">Fast Delivery</figcaption>
+              </figure>
+              <figure class="explore__slide">
+                <img class="explore__img" src="/assets/images/image_9.jpg" alt="Top restaurants in one place" width="663" height="467">
+                <figcaption class="explore__caption">Top Restaurants</figcaption>
+              </figure>
+              <figure class="explore__slide">
+                <img class="explore__img" src="/assets/images/image_8.jpg" alt="Hot food at your door" width="663" height="467">
+                <figcaption class="explore__caption">Always Fresh</figcaption>
+              </figure>
+              <figure class="explore__slide">
+                <img class="explore__img" src="/assets/images/image_9.jpg" alt="Easy ordering" width="663" height="467">
+                <figcaption class="explore__caption">Easy Ordering</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="explore__controls">
+            <button type="button" class="explore__arrow explore__arrow--prev" aria-label="Previous slide">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="explore__dots"></div>
+            <button type="button" class="explore__arrow explore__arrow--next" aria-label="Next slide">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="cta">
+        <div class="cta">
+          <h2 class="cta__title">Hungry? Let's Get Your Order Started</h2>
+          <p class="cta__text">Browse top restaurants near you and get your favorite meals delivered fast.</p>
+          <a class="btn cta__btn" href="/pages/restaurants.html">Browse Restaurants</a>
+        </div>
+      </section>
     </div>
 
   </main>
@@ -72,11 +114,13 @@
     import { initLayout } from '/js/core/components.js';
     import { initAccordion } from '/js/pages/landing/accordion.js';
     import { initTestimonials } from '/js/pages/landing/testimonials.js';
+    import { initExplore } from '/js/pages/landing/explore.js';
 
     await initLayout();
 
     initAccordion();
     initTestimonials();
+    initExplore();
   </script>
 
 </body>
