@@ -1,0 +1,36 @@
+/* Call-to-action banner */
+
+#cta {
+  width: 100%;
+  padding: 0 0 100px; /* TODO: confirm from Figma */
+  background: var(--bg);
+}
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: min(1142px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 64px var(--space-4); /* TODO: confirm from Figma */
+  border-radius: var(--radius-lg);
+  background: var(--cta-bg);
+  color: var(--text);
+  text-align: center;
+}
+
+.cta__title {
+  max-width: 640px;
+  font-size: 36px;
+}
+
+.cta__text {
+  max-width: 560px;
+  color: var(--text-muted);
+}
+
+.cta__btn {
+  background-color: var(--cta-btn-bg);
+  color: var(--cta-btn-text);
+}
