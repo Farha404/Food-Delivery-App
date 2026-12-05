@@ -1,47 +1,48 @@
-/* Footer - shared on every page. Colors come from tokens.css (same in both themes). */
+/* Footer - shared on every page. Colors come from tokens.css (same in both themes).
+   Sizes are measured from the Figma footer (1280px wide frame). */
 
 .footer {
   width: 100%;
-  background-color: var(--footer-bg);
   color: var(--footer-text);
 }
 
+/* White part: logo + 4 columns, vertically centered */
 .footer__main {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.2fr;
-  gap: var(--space-4);
+  grid-template-columns: 231px 163px 209px 313px 1fr;
+  align-items: center;
   width: 100%;
   max-width: var(--page-width);
+  min-height: 189px;
   margin-inline: auto;
-  padding: 64px var(--space-5); /* TODO: confirm from Figma */
+  padding: 0 70px;
+  background-color: var(--footer-bg);
+  font-size: 14px;
+}
+
+.footer {
+  background-color: var(--footer-bg);
 }
 
 .footer__logo {
   font-family: var(--font-logo);
-  font-size: var(--fs-title);
-  font-weight: var(--fw-bold);
+  font-size: 36px;
+  font-weight: var(--fw-regular);
   line-height: 1;
-  letter-spacing: 0.04em;
-}
-
-.footer__about {
-  max-width: 320px;
-  margin-top: var(--space-2);
-  font-size: var(--fs-body);
-  line-height: 1.6;
-}
-
-.footer__title {
-  margin-bottom: var(--space-2);
-  font-family: var(--font-heading);
-  font-size: 18px;
-  font-weight: var(--fw-bold);
 }
 
 .footer__list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 15px;
+}
+
+.footer__list--bullets {
+  list-style: disc inside;
+}
+
+.footer__title {
+  font-weight: var(--fw-bold);
 }
 
 .footer__link:hover {
@@ -51,47 +52,41 @@
 .footer__contact {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .footer__contact img {
   flex-shrink: 0;
 }
 
-/* Dark bar at the bottom: copyright text + social icons */
+/* Dark bar at the bottom: copyright + social icons */
 .footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 88px;
+  padding: 0 max(70px, calc((100% - var(--page-width)) / 2 + 70px));
   background-color: var(--copyright-bg);
   color: var(--copyright-text);
 }
 
-.footer__bottom-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  width: 100%;
-  max-width: var(--page-width);
-  margin-inline: auto;
-  padding: var(--space-3) var(--space-5); /* TODO: confirm from Figma */
-}
-
 .footer__copyright {
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 16px;
 }
 
 .footer__social {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .footer__social-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background-color: var(--social-bg);
   color: var(--social-icon);
@@ -102,16 +97,20 @@
   opacity: 0.85;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .footer__main {
     grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
     padding: var(--space-4) var(--space-3);
   }
-  .footer__brand {
+  .footer__logo {
     grid-column: 1 / -1;
   }
-  .footer__bottom-inner {
+  .footer__bottom {
     flex-direction: column;
+    justify-content: center;
+    gap: var(--space-2);
+    height: auto;
     padding: var(--space-3);
   }
 }

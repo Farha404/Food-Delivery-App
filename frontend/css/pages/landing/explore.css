@@ -1,59 +1,75 @@
-/* Explore Our Exclusive Service - slider with side previews */
+/* Explore section - measured from the Figma (1280px wide frame).
+   The slider is a fixed 1280px "stage": the active image sits in the middle,
+   a small preview peeks from the left edge and a big one from the right edge. */
 
 #explore {
   width: 100%;
-  padding: 100px 0; /* TODO: confirm from Figma */
+  padding: 100px 0 120px; /* TODO: top padding - confirm from Figma */
   background: var(--bg);
   color: var(--text);
 }
 
-.explore {
-  text-align: center;
+/* ---------- Heading block ---------- */
+.explore__head {
+  padding: 0 80px;
 }
 
 .explore__label {
-  margin: 0 0 12px;
+  margin-bottom: 24px;
   color: var(--section-label);
-  font-family: var(--font-body);
   font-size: 14px;
-  font-weight: var(--fw-semibold);
-  letter-spacing: 2px;
+  font-weight: var(--fw-regular);
+  letter-spacing: 3px;
+  line-height: 20px;
 }
 
 .explore__title {
-  margin: 0 0 40px;
-  font-size: 36px;
-  font-weight: var(--fw-semibold);
+  margin-bottom: 22px;
+  font-size: var(--fs-heading);
+  line-height: 1.2;
 }
 
-/* The viewport is full width so the neighbours of the centered slide peek out */
-.explore__viewport {
-  width: 100%;
-  overflow: hidden;
+.explore__text {
+  max-width: 1100px;
+  font-size: 14px;
+  line-height: 26px;
 }
 
-.explore__track {
-  display: flex;
-  gap: 24px;
-  transition: transform 0.5s ease;
-}
-
-.explore__slide {
+/* ---------- Slider stage ---------- */
+.explore__stage {
   position: relative;
-  flex: 0 0 663px;      /* image size from Figma: 663 x 467 */
-  width: 663px;
-  max-width: calc(100vw - 48px);
-  height: 467px;
-  border-radius: var(--radius-md);
+  width: 1280px;
+  height: 546px;
+  margin: 119px auto 0;
   overflow: hidden;
-  opacity: 0.4;
-  cursor: pointer;
-  transition: opacity 0.5s ease;
+  outline-offset: -2px;
 }
 
-.explore__slide.is-active {
-  opacity: 1;
-  cursor: default;
+/* Progress line behind the images + the small moving thumb */
+.explore__line {
+  position: absolute;
+  left: 106px;
+  top: 380px;
+  width: 1066px;
+  height: 1px;
+  background: var(--text-muted);
+}
+
+.explore__thumb {
+  position: absolute;
+  left: 304px;
+  top: 378px;
+  width: 28px;
+  height: 5px;
+  background: var(--slider-control);
+  transition: left 0.5s ease;
+}
+
+/* Every slide is absolutely placed; its class decides which slot it is in */
+.explore__slide {
+  position: absolute;
+  overflow: hidden;
+  transition: left 0.5s ease, top 0.5s ease, width 0.5s ease, height 0.5s ease, opacity 0.5s ease;
 }
 
 .explore__img {
@@ -62,61 +78,65 @@
   object-fit: cover;
 }
 
-.explore__caption {
+.explore__slide.is-active {
+  left: 397px;
+  top: 0;
+  width: 663px;   /* Figma: 663 x 467 */
+  height: 467px;
+  z-index: 2;
+}
+
+.explore__slide.is-next {
+  left: 1172px;
+  top: 63px;
+  width: 663px;   /* Figma: 663 x 467 */
+  height: 467px;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.explore__slide.is-prev {
+  left: -345px;   /* only its right 106px are visible */
+  top: 230px;
+  width: 451px;   /* Figma: 451 x 317 */
+  height: 317px;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.explore__slide.is-hidden {
+  left: 1172px;
+  top: 63px;
+  width: 663px;
+  height: 467px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Name of the active slide, overlapping the left edge of the big image */
+.explore__name {
   position: absolute;
-  inset: auto 0 0 0;
-  padding: 48px var(--space-3) var(--space-3);
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
-  color: #FFFFFF;
+  left: 247px;
+  top: 113px;
+  z-index: 3;
   font-family: var(--font-heading);
-  font-size: var(--fs-heading);
+  font-size: 42px;
   font-weight: var(--fw-bold);
-  text-align: left;
+  line-height: 1.2;
+  color: #FFFFFF;
+  pointer-events: none;
 }
 
-.explore__controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  margin-top: var(--space-4);
-}
-
-.explore__arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  color: var(--slider-control);
-  transition: opacity 0.15s ease;
-}
-
-.explore__arrow:hover {
-  opacity: 0.7;
-}
-
-.explore__arrow:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
-}
-
-.explore__dots {
-  display: flex;
-  gap: 8px;
-}
-
-.explore__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--slider-control);
-  opacity: 0.25;
-  transition: opacity 0.2s ease;
-}
-
-.explore__dot.is-active {
-  opacity: 1;
+/* "Find Your ..." text under the line */
+.explore__hint {
+  position: absolute;
+  left: 125px;
+  top: 447px;
+  z-index: 3;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: var(--fw-bold);
+  line-height: 32px;
+  color: var(--text-muted);
+  pointer-events: none;
 }

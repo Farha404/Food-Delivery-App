@@ -1,36 +1,45 @@
-/* Call-to-action banner */
+/* Call-to-action banner - measured from the Figma (1280px wide frame).
+   The banner touches the footer, so the section has no padding. */
 
 #cta {
   width: 100%;
-  padding: 0 0 100px; /* TODO: confirm from Figma */
+  padding: 0;
   background: var(--bg);
 }
 
 .cta {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
-  width: min(1142px, calc(100% - 40px));
+  justify-content: space-between;
+  gap: 40px;
+  width: min(1056px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 64px var(--space-4); /* TODO: confirm from Figma */
-  border-radius: var(--radius-lg);
+  padding: 48px 40px 48px 56px;
+  border-radius: var(--radius-sm);
   background: var(--cta-bg);
   color: var(--text);
-  text-align: center;
-}
-
-.cta__title {
-  max-width: 640px;
-  font-size: 36px;
 }
 
 .cta__text {
-  max-width: 560px;
-  color: var(--text-muted);
+  max-width: 520px;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: 33px;
 }
 
 .cta__btn {
-  background-color: var(--cta-btn-bg);
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 4px;
+  background: var(--cta-btn-bg);
   color: var(--cta-btn-text);
+  font-size: 14px;
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+
+.cta__btn:hover {
+  opacity: 0.88;
 }
