@@ -1,20 +1,82 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Restaurants - Foodly</title>
-<script type="module" src="/js/core/theme.js"></script>
-<link rel="stylesheet" href="/css/base/tokens.css"><link rel="stylesheet" href="/css/base/reset.css"><link rel="stylesheet" href="/css/base/typography.css">
-<link rel="stylesheet" href="/css/components/buttons.css"><link rel="stylesheet" href="/css/components/navbar.css"><link rel="stylesheet" href="/css/components/footer.css">
-<link rel="stylesheet" href="/css/components/cards.css"><link rel="stylesheet" href="/css/components/forms.css">
-<link rel="stylesheet" href="/css/pages/restaurants.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurants - Foodly</title>
+  <script type="module" src="/js/core/theme.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Playfair+Display+SC:wght@400;700&display=swap">
+
+  <link rel="stylesheet" href="/css/base/tokens.css">
+  <link rel="stylesheet" href="/css/base/reset.css">
+  <link rel="stylesheet" href="/css/base/typography.css">
+  <link rel="stylesheet" href="/css/components/buttons.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+  <link rel="stylesheet" href="/css/components/footer.css">
+  <link rel="stylesheet" href="/css/components/cards.css">
+  <link rel="stylesheet" href="/css/pages/restaurants.css">
 </head>
 <body>
-<div id="navbar"></div>
-<main class="wrap"><h1>Restaurants</h1>
-<div class="filters"><input id="q" placeholder="Search by name" aria-label="Search"><select id="cuisine" aria-label="Cuisine"></select></div>
-<div class="grid" id="list"></div></main>
-<div id="footer"></div>
-<script type="module" src="/js/pages/restaurants.js"></script>
+  <div id="navbar"></div>
+
+  <main class="restaurants">
+    <header class="restaurants__header">
+      <span class="restaurants__label">Our Restaurants</span>
+      <h1 class="restaurants__title">Find Your Next Favorite Meal</h1>
+      <p class="restaurants__subtitle">Browse top-rated restaurants near you, filter by cuisine and rating, and get fresh food delivered fast.</p>
+    </header>
+
+    <section class="restaurants__toolbar" aria-label="Search and filters">
+      <div class="search">
+        <svg class="search__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <input id="q" class="search__input" type="search" placeholder="Search restaurants or cuisines" aria-label="Search restaurants" autocomplete="off">
+      </div>
+
+      <label class="select">
+        <span class="select__label">Rating</span>
+        <select id="rating" class="select__input" aria-label="Minimum rating">
+          <option value="0">Any rating</option>
+          <option value="4">4.0 &amp; up</option>
+          <option value="4.5">4.5 &amp; up</option>
+        </select>
+      </label>
+
+      <label class="select">
+        <span class="select__label">Sort by</span>
+        <select id="sort" class="select__input" aria-label="Sort restaurants">
+          <option value="rating">Top rated</option>
+          <option value="eta">Fastest delivery</option>
+          <option value="fee">Lowest delivery fee</option>
+          <option value="name">Name (A-Z)</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="chips" id="chips" role="group" aria-label="Filter by cuisine"></div>
+
+    <p class="restaurants__count" id="count" aria-live="polite"></p>
+
+    <div class="grid" id="list"></div>
+
+    <div class="empty" id="empty" hidden>
+      <svg class="empty__icon" width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M8.5 11H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <h2 class="empty__title">No restaurants found</h2>
+      <p class="empty__text">Nothing matches your search or filters. Try another name, cuisine or rating.</p>
+      <button type="button" class="btn btn--primary" id="reset">Clear all filters</button>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script type="module" src="/js/pages/restaurants.js"></script>
 </body>
 </html>
