@@ -1,0 +1,129 @@
+#who-we-are {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 70px;
+    padding: 100px 6%;
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+
+
+.who-we-are__content {
+    max-width: 500px;
+}
+
+
+
+.who-we-are__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    margin-bottom: 28px;
+    color: var(--accent);
+    background: rgba(214, 180, 119, 0.10);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+.who-we-are__content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 25px;
+}
+
+
+
+.who-we-are__content p {
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    line-height: 2;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+
+
+.who-we-are__content .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 30px;
+    background-color: var(--primary);
+    color: #ffffff;
+    border: 1px solid var(--primary);
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.who-we-are__content .btn:hover {
+    background-color: transparent;
+    color: var(--primary);
+    transform: translateY(-3px);
+}
+
+
+.who-we-are__image {
+    position: relative;
+    width: 100%;
+}
+
+.who-we-are__image::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    width: 45%;
+    height: 45%;
+    border-top: 2px solid var(--accent);
+    border-right: 2px solid var(--accent);
+    pointer-events: none;
+}
+
+.who-we-are__image img {
+    display: block;
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 4px;
+    position: relative;
+    z-index: 1;
+}
+
+
+@media (max-width: 768px) {
+
+    #who-we-are {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 75px 6%;
+    }
+
+    .who-we-are__content {
+        max-width: 100%;
+    }
+
+    .who-we-are__image img {
+        height: 320px;
+    }
+
+    .who-we-are__image::before {
+        right: -8px;
+        top: -8px;
+    }
+
+}
