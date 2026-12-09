@@ -118,15 +118,44 @@ function render()  {
 
       cart.clear();
 
-      $('#cart').innerHTML = `
-        <div class="empty">
-          <h2>Order #${esc(String(order?.id ?? ''))} placed!</h2>
-          <p class="muted">Your food is being prepared.</p>
-          <a class="btn btn--primary" href="/pages/restaurants.html">
-            Order more food
-          </a>
-        </div>
-      `;
+$('#cart').innerHTML = `
+  <div class="empty order-success">
+    <h2>Order #${esc(String(order?.id ?? ''))} placed!</h2>
+    <p class="muted">Your food is being prepared.</p>
+
+    <div class="order-progress" aria-label="Order progress">
+      <div class="order-progress__step order-progress__step--active">
+        <span class="order-progress__dot"></span>
+        <span>Order placed</span>
+      </div>
+
+      <div class="order-progress__line"></div>
+
+      <div class="order-progress__step">
+        <span class="order-progress__dot"></span>
+        <span>Preparing</span>
+      </div>
+
+      <div class="order-progress__line"></div>
+
+      <div class="order-progress__step">
+        <span class="order-progress__dot"></span>
+        <span>On the way</span>
+      </div>
+
+      <div class="order-progress__line"></div>
+
+      <div class="order-progress__step">
+        <span class="order-progress__dot"></span>
+        <span>Delivered</span>
+      </div>
+    </div>
+
+    <a class="btn btn--primary" href="/pages/restaurants.html">
+      Order more food
+    </a>
+  </div>
+`;
     } catch (error) {
       button.disabled = false;
       button.textContent = 'Place order';
