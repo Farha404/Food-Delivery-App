@@ -5,7 +5,7 @@ const menuItemSchema = new mongoose.Schema({
   name: { type: String, required: [true, 'Menu item name is required'], trim: true },
   description: { type: String, trim: true, default: '' },
   price: { type: Number, required: [true, 'Menu item price is required'], min: 0 },
-  category: { type: String, trim: true, default: 'Main' },
+  category: { type: String, trim: true, default: '' },
   image: { type: String, trim: true, default: '' }
 });
 
@@ -14,10 +14,10 @@ const menuItemSchema = new mongoose.Schema({
 const restaurantSchema = new mongoose.Schema(
   {
     name: { type: String, required: [true, 'Name is required'], trim: true },
-    category: { type: String, required: [true, 'Category is required'], trim: true },
+    cuisine: { type: String, required: [true, 'Cuisine is required'], trim: true },
     description: { type: String, trim: true, default: '' },
     rating: { type: Number, min: 0, max: 5, default: 4 },
-    deliveryTime: { type: Number, min: 0, default: 30 }, // minutes
+    etaMin: { type: Number, min: 0, default: 30 }, // delivery time in minutes
     deliveryFee: { type: Number, min: 0, default: 0 },
     image: { type: String, trim: true, default: '' },
     isOpen: { type: Boolean, default: true },

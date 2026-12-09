@@ -28,12 +28,12 @@ function validationMessage(err) {
 
 // ---------- RESTAURANTS (main collection) ----------
 
-// GET /api/restaurants?category=Pizza&search=burg&minRating=4&isOpen=true
+// GET /api/restaurants?cuisine=Burgers&search=burg&minRating=4&isOpen=true
 app.get('/api/restaurants', async (req, res) => {
   try {
     const filter = {};
-    if (req.query.category) {
-      filter.category = new RegExp('^' + escapeRegex(req.query.category) + '$', 'i');
+    if (req.query.cuisine) {
+      filter.cuisine = new RegExp('^' + escapeRegex(req.query.cuisine) + '$', 'i');
     }
     if (req.query.search) {
       filter.name = new RegExp(escapeRegex(req.query.search), 'i');
