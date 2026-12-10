@@ -7,17 +7,33 @@ import { money } from '../utils/format.js';
 async function showPage() {
   await initLayout();
 
-  const id = param('id');
-  const restaurant = await api.getRestaurant(id);
-  if (!restaurant) {
-    showNotFound();
-    return;
-  }
+  // ---------------------------- PHASE 1  ----------------------------
 
-  const menu = await api.getMenu(id);
-  document.title = `${restaurant.name} - Foodly`;
-  showHeader(restaurant);
-  showMenu(menu, restaurant);
+  // const id = param('id');
+  // const restaurant = await api.getRestaurant(id);
+  // if (!restaurant) {
+  //   showNotFound();
+  //   return;
+  // }
+  // const menu = await api.getMenu(id);
+  // document.title = `${restaurant.name} - Foodly`;
+  // showHeader(restaurant);
+  // showMenu(menu, restaurant);
+
+  // ---------------------------- PHASE 2----------------------------
+
+  try {
+    const restaurant = await api.getRestaurant(param('id'));
+    document.title = `${restaurant.name} - Foodly`;
+    showHeader(restaurant);
+    showMenu(restaurant.menu || [], restaurant);
+  } catch (error) {
+    if (error.status === 404 || error.status === 400) {
+      showNotFound();
+    } else {
+      showError(error.message);
+    }
+  }
 }
 
 function showNotFound() {
@@ -26,6 +42,10 @@ function showNotFound() {
       Restaurant not found.
       <a href="/pages/restaurants.html">Browse restaurants</a>
     </p>`;
+}
+
+function showError(message) {
+  $('#content').innerHTML = `<p class="empty">Could not load the menu: ${esc(message)}</p>`;
 }
 
 function showHeader(restaurant) {
@@ -65,22 +85,26 @@ function showMenu(menu, restaurant) {
 }
 
 function menuItemHtml(item) {
+ 
+  const image = item.image ? `<img src="${esc(item.image)}" alt="${esc(item.name)}">` : '';
+
   return `
     <div class="menu-item">
-      <img src="${esc(item.image)}" alt="${esc(item.name)}">
+      ${image}
       <div class="menu-item__info">
         <h4>${esc(item.name)}</h4>
         <p class="muted">${esc(item.description)}</p>
       </div>
       <strong>${money(item.price)}</strong>
-      <button class="btn btn--primary" data-id="${item.id}">Add</button>
+      <button class="btn btn--primary" data-id="${esc(item.id)}">Add</button>
     </div>`;
 }
 
 function addCartButtons(menu, restaurant) {
   $$('#menu button').forEach((button) => {
     button.addEventListener('click', () => {
-      const item = menu.find((m) => m.id === Number(button.dataset.id));
+      
+      const item = menu.find((m) => m.id === button.dataset.id);
 
       cart.add({
         id: item.id,
@@ -88,6 +112,9 @@ function addCartButtons(menu, restaurant) {
         price: item.price,
         image: item.image,
         restaurantId: restaurant.id,
+        // PHASE 2 (new): the cart needs these two to calculate the delivery fee and send the order
+        restaurantName: restaurant.name,
+        deliveryFee: restaurant.deliveryFee,
       });
 
       button.textContent = 'Added';
