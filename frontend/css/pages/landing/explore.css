@@ -127,6 +127,13 @@
   pointer-events: none;
 }
 
+/* In the light theme the Figma shows this name in gray, not white.
+   A solid gray is used (not transparent) so it stays readable on the dark photo too.
+   TODO: confirm the exact gray from Figma */
+:root[data-theme="light"] .explore__name {
+  color: #808080;
+}
+
 /* "Find Your ..." text under the line */
 .explore__hint {
   position: absolute;
