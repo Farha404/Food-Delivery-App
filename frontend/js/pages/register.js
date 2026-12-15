@@ -19,6 +19,16 @@ const next = param("next");
 const target =
   next && next.startsWith("/") && !next.startsWith("//") ? next : "/index.html";
 
+// Local accounts.
+const ACCOUNTS_KEY = "foodly_accounts";
+function getAccounts() {
+  try {
+    return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
 const form = $("#form");
 const submitBtn = $("#submit");
 const schema = {
@@ -45,6 +55,13 @@ form.addEventListener("submit", async (e) => {
   showFormError(form, "");
   if (!validateForm(form, schema)) return;
 
+  const email = form.email.value.trim().toLowerCase();
+  const accounts = getAccounts();
+  if (accounts.some((a) => a.email === email)) {
+    showFormError(form, "This email is already registered. Please log in.");
+    return;
+  }
+
   submitBtn.disabled = true;
   submitBtn.textContent = "Creating account...";
   try {
@@ -53,6 +70,12 @@ form.addEventListener("submit", async (e) => {
       email: form.email.value.trim(),
       password: form.password.value,
     });
+    accounts.push({
+      name: form.elements.name.value.trim(),
+      email,
+      password: form.password.value,
+    });
+    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
     storage.set("token", token);
     storage.setUser(user);
     location.href = target;

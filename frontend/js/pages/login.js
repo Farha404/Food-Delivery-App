@@ -20,6 +20,16 @@ const next = param("next");
 const target =
   next && next.startsWith("/") && !next.startsWith("//") ? next : "/index.html";
 
+// Local accounts .
+const ACCOUNTS_KEY = "foodly_accounts";
+function getAccounts() {
+  try {
+    return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
 const form = $("#form");
 const submitBtn = $("#submit");
 const schema = {
@@ -35,6 +45,18 @@ form.addEventListener("submit", async (e) => {
   showFormError(form, "");
   if (!validateForm(form, schema)) return;
 
+  // Check the account exists before logging in.
+  const email = form.email.value.trim().toLowerCase();
+  const account = getAccounts().find((a) => a.email === email);
+  if (!account) {
+    showFormError(form, "No account found with this email. Please register first.");
+    return;
+  }
+  if (account.password !== form.password.value) {
+    showFormError(form, "Wrong email or password.");
+    return;
+  }
+
   submitBtn.disabled = true;
   submitBtn.textContent = "Logging in...";
   try {
@@ -43,7 +65,7 @@ form.addEventListener("submit", async (e) => {
       password: form.password.value,
     });
     storage.set("token", token);
-    storage.setUser(user);
+    storage.setUser({ ...user, name: account.name, email: account.email });
     location.href = target;
   } catch (err) {
     showFormError(form, err.message || "Could not log in. Please try again.");
