@@ -7,31 +7,12 @@ import { $, $$, esc } from '../utils/dom.js';
 import { money } from '../utils/format.js';
 
 import {
-  rules,
+  orderSchema,
   validateForm,
   attachLiveValidation,
-  showFormError,
+  showFormError
 } from '../utils/validators.js';
 
-// Temporary checkout validation schema.
-// Member 9 can replace this with the official orderSchema later.
-const orderSchema = {
-  customerName: [rules.required, rules.name],
-
-  phone: [
-    rules.required,
-    (v) => /^[+]?[0-9\s()-]{7,20}$/.test(v.trim())
-      ? ''
-      : 'Enter a valid phone number',
-  ],
-
-  address: [
-    rules.required,
-    (v) => v.trim().length >= 5
-      ? ''
-      : 'Address must be at least 5 characters',
-  ],
-};
 
 await initLayout();
 
