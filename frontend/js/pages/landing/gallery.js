@@ -6,7 +6,11 @@ export async function initGallery() {
     if (!galleryGrid) return;
 
     try {
-        const restaurants = await api.getRestaurants();
+        const response = await api.getRestaurants();
+
+        const restaurants = Array.isArray(response)
+            ? response
+            : response.restaurants || [];
 
         galleryGrid.innerHTML = '';
 
@@ -14,17 +18,20 @@ export async function initGallery() {
             const card = document.createElement('div');
             card.className = 'gallery__item';
 
+            // Restaurant image
             const image = document.createElement('img');
             image.src = restaurant.image;
-            image.alt = restaurant.name;
-            image.style.width = '100%';
-            image.style.height = '100%';
-            image.style.objectFit = 'cover';
+            image.alt = restaurant.name || 'Restaurant';
+            image.loading = 'lazy';
 
+            // Restaurant name
             const name = document.createElement('h3');
+            name.className = 'visually-hidden';
             name.textContent = restaurant.name;
 
+            // Restaurant cuisine
             const cuisine = document.createElement('p');
+            cuisine.className = 'visually-hidden';
             cuisine.textContent = restaurant.cuisine;
 
             card.appendChild(image);
