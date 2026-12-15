@@ -93,6 +93,19 @@
     border-radius: var(--radius-sm);
 }
 
+.table-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn--danger {
+  background-color: #dc3545;
+  color: white;
+  border: 1px solid #dc3545;
+}
+
 /*----------- Restaurant Form------------- */
 
 .restaurant-form-section {
