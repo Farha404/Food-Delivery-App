@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage Restaurants - Foodly</title>
+
+    <script type="module" src="/js/core/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Playfair+Display+SC:wght@400;700&display=swap">
+    <link rel="stylesheet" href="/css/base/tokens.css">
+    <link rel="stylesheet" href="/css/base/reset.css">
+    <link rel="stylesheet" href="/css/base/typography.css">
+    <link rel="stylesheet" href="/css/components/buttons.css">
+    <link rel="stylesheet" href="/css/components/navbar.css">
+    <link rel="stylesheet" href="/css/components/footer.css">
+    <link rel="stylesheet" href="/css/components/cards.css">
+    <link rel="stylesheet" href="/css/components/forms.css">
+    <link rel="stylesheet" href="/css/pages/manage.css">
+</head>
+
+<body>
+
+    <div id="navbar"></div>
+
+    <main class="manage-page"> 
+
+     <div class="manage-header">
+        <h1>Manage Restaurants</h1>
+        <p>Manage your restaurants, update their details, and add new ones.</p>
+     </div>
+
+     <section class="restaurants-section">
+        <h2>Restaurants</h2>
+
+      <div class="table-container">
+        <table>
+            <thead>
+               <tr>
+                    <th scope="col">Image</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Cuisine</th>
+                    <th scope="col">Rating</th>
+                    <th scope="col">Delivery Time</th>
+                    <th scope="col">Delivery Fee</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+
+          <tbody id="restaurants-body">
+
+          </tbody>
+        </table>
+      </div>
+     </section>
+
+     <section class="restaurant-form-section">
+         <h2>Add / Edit Restaurant</h2>
+
+           <form id="restaurant-form" novalidate>
+
+             <div class="field">
+                 <label for="restaurant-name">Restaurant Name</label>
+
+                <input
+                        type="text"
+                        id="restaurant-name"
+                        name="name"
+                        placeholder="Enter restaurant name"
+                        required
+                 >
+
+                <small class="field__error"></small>
+             </div>
+
+             <div class="field">
+                  <label for="restaurant-cuisine">Cuisine</label>
+
+                   <input type="text" id="restaurant-cuisine" name="cuisine" placeholder="e.g. Burgers">
+
+                  <small class="field__error"></small>
+             </div>
+
+             <div class="field">
+                 <label for="restaurant-description">Description</label>
+
+                        <textarea
+                            id="restaurant-description"
+                            name="description"
+                            placeholder="Enter restaurant description"
+                            rows="4"
+                            required
+                        ></textarea>
+
+                 <small class="field__error"></small>
+             </div>
+
+             <div class="field">
+                <label for="restaurant-rating">Rating</label>
+
+                <input
+                    type="number"
+                    id="restaurant-rating"
+                    name="rating"
+                    placeholder="Enter rating (0-5)"
+                    min="0"
+                    max="5"
+                    step="0.1"
+                    required
+                >
+
+                <small class="field__error"></small>
+             </div>
+
+             <div class="field">
+                 <label for="restaurant-eta">Delivery Time (minutes)</label>
+
+                        <input
+                            type="number"
+                            id="restaurant-eta"
+                            name="etaMin"
+                            placeholder="Enter delivery time"
+                            min="1"
+                            required
+                        >
+
+                        <small class="field__error"></small>
+             </div>
+              
+             <div class="field">
+                 <label for="restaurant-delivery-fee">Delivery Fee</label>
+
+                        <input
+                            type="number"
+                            id="restaurant-delivery-fee"
+                            name="deliveryFee"
+                            placeholder="Enter delivery fee"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+
+                        <small class="field__error"></small>
+             </div>
+
+             <div class="field">
+                <label for="restaurant-image">Restaurant Image Path or URL</label>
+
+                        <input
+                            type="text"
+                            id="restaurant-image"
+                            name="image"
+                            placeholder="/assets/images/resto_1.jpg"
+                        >
+
+                        <small class="field__error"></small>
+             </div>
+
+             <div class="field">
+                  <label for="restaurant-is-open">Restaurant is Open</label>
+
+                    <input
+                        type="checkbox"
+                        id="restaurant-is-open"
+                        name="isOpen"
+                        checked
+                    >
+
+                    <small class="field__error"></small>
+             </div>
+     
+             <div class="form__alert" role="alert" hidden></div>
+
+             <div class="form__actions">
+
+                    <button type="submit" class="btn btn--primary" id="save-btn"> Save Restaurant </button>
+
+                    <button type="button" class="btn btn--outline" id="cancel-btn" hidden>Cancel</button>
+
+             </div>
+
+           </form>
+
+     </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script type="module" src="/js/pages/manage.js"></script>
+    <script type="module" src="/js/pages/manage-form.js"></script>
+
+</body>
+</html>
