@@ -1,5 +1,3 @@
-
-
 export const rules = {
   required: (v) => (String(v).trim() ? "" : "This field is required"),
 
@@ -17,7 +15,7 @@ export const rules = {
       : "Enter a valid email, like name@example.com",
 
   minLength: (n) => (v) =>
-    v.length >= n ? "" : `Use at least ${n} characters`,
+    v.trim().length >= n ? "" : `Use at least ${n} characters`,
 
   // Strength rule used on the register page.
   password: (v) => {
@@ -33,6 +31,47 @@ export const rules = {
     (otherName, message = "Passwords do not match") =>
     (v, form) =>
       v === form.elements[otherName].value ? "" : message,
+
+  // Phone: 10 to 15 digits, a leading + is allowed (spaces/dashes are ignored).
+  phone: (v) =>
+    /^\+?\d{10,15}$/.test(String(v).replace(/[\s-]/g, ""))
+      ? ""
+      : "Enter a valid phone number (10 to 15 digits, + allowed at the start)",
+
+  // A number that is 0 or more.
+  positiveNumber: (v) => {
+    const s = String(v).trim();
+    return s !== "" && !isNaN(s) && Number(s) >= 0
+      ? ""
+      : "Enter a number that is 0 or more";
+  },
+
+  // A number between min and max (inclusive).
+  numberBetween: (min, max) => (v) => {
+    const s = String(v).trim();
+    return s !== "" && !isNaN(s) && Number(s) >= min && Number(s) <= max
+      ? ""
+      : `Enter a number between ${min} and ${max}`;
+  },
+};
+
+// ---- Phase 2 schemas ----
+// Field names must match the form "name" attributes exactly.
+
+// Cart checkout form (notes is optional, so it is not listed).
+export const orderSchema = {
+  customerName: [rules.required, rules.name],
+  phone: [rules.required, rules.phone],
+  address: [rules.required, rules.minLength(5)],
+};
+
+// Manage page form (description, image and isOpen are optional).
+export const restaurantSchema = {
+  name: [rules.required, rules.minLength(2)],
+  cuisine: [rules.required],
+  rating: [rules.required, rules.numberBetween(0, 5)],
+  etaMin: [rules.required, rules.positiveNumber],
+  deliveryFee: [rules.required, rules.positiveNumber],
 };
 
 // Returns { score: 0-4, label } for the strength meter.
