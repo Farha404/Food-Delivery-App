@@ -11,7 +11,9 @@ const FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
 );
 
 const state = {
-  all: [],
+  all: [],      // the full list from the API (used for the cuisine chips and the total count)
+  list: [],     // the restaurants currently loaded (all, or only the chosen cuisine)
+  loadId: 0,    // used to ignore old answers when the user clicks quickly
   q: (param('q') || '').trim(),
   cuisine: param('cuisine') || '',
   minRating: 0,
@@ -25,11 +27,12 @@ const sorters = {
   name: (a, b) => a.name.localeCompare(b.name),
 };
 
+// The cuisine filter is done by the server (api.getRestaurants({ cuisine })).
+// Search, rating and sort run on the loaded list, so typing is instant.
 function filtered() {
   const q = state.q.toLowerCase();
-  return state.all
+  return state.list
     .filter((r) => !q || r.name.toLowerCase().includes(q) || r.cuisine.toLowerCase().includes(q))
-    .filter((r) => !state.cuisine || r.cuisine === state.cuisine)
     .filter((r) => r.rating >= state.minRating)
     .sort(sorters[state.sort]);
 }
@@ -62,13 +65,22 @@ function renderChips() {
   $('#chips').innerHTML = chips.join('');
 }
 
+function showStatus(message, withRetry = false) {
+  const box = $('#status');
+  box.hidden = !message;
+  box.innerHTML = message
+    ? `<span>${esc(message)}</span>${withRetry ? '<button type="button" class="btn btn--primary" id="retry">Try again</button>' : ''}`
+    : '';
+  if (withRetry) $('#retry').addEventListener('click', start);
+}
+
 function render() {
   const list = filtered();
   $('#list').innerHTML = list.map(cardHtml).join('');
   $$('.card__img', $('#list')).forEach((img) => {
     img.addEventListener('error', () => { img.src = FALLBACK_IMG; }, { once: true });
   });
-  $('#empty').hidden = list.length > 0;
+  $('#empty').hidden = list.length > 0 || !$('#status').hidden;
   $('#count').textContent = list.length
     ? `Showing ${list.length} of ${state.all.length} restaurants`
     : '';
@@ -80,7 +92,7 @@ function reset() {
   $('#q').value = '';
   $('#rating').value = '0';
   $('#sort').value = 'rating';
-  render();
+  loadRestaurants();
 }
 
 function bindEvents() {
@@ -91,18 +103,53 @@ function bindEvents() {
     const chip = e.target.closest('.chip');
     if (!chip) return;
     state.cuisine = chip.dataset.cuisine;
-    render();
+    loadRestaurants();
   });
   $('#reset').addEventListener('click', reset);
 }
 
+// Load the restaurants from the API (only the chosen cuisine, if there is one).
+async function loadRestaurants() {
+  const myLoad = ++state.loadId;
+  $$('.chip').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.cuisine === state.cuisine)));
+  $('#list').innerHTML = '';
+  $('#empty').hidden = true;
+  $('#count').textContent = '';
+  showStatus('Loading...');
+  try {
+    const list = await api.getRestaurants(state.cuisine ? { cuisine: state.cuisine } : {});
+    if (myLoad !== state.loadId) return; // a newer click already started
+    state.list = list;
+    showStatus('');
+    render();
+  } catch (error) {
+    if (myLoad !== state.loadId) return;
+    state.list = [];
+    showStatus(`Could not load restaurants: ${error.message}`, true);
+    $('#count').textContent = '';
+  }
+}
+
+// Load the full list once (for the chips), then the list to show.
+async function start() {
+  showStatus('Loading...');
+  try {
+    if (!state.all.length) {
+      state.all = await api.getRestaurants();
+      renderChips();
+    }
+  } catch (error) {
+    showStatus(`Could not load restaurants: ${error.message}`, true);
+    return;
+  }
+  await loadRestaurants();
+}
+
 async function init() {
   await initLayout();
-  state.all = await api.getRestaurants();
   $('#q').value = state.q;
-  renderChips();
   bindEvents();
-  render();
+  await start();
 }
 
 init();
