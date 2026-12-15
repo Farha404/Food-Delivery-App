@@ -67,71 +67,74 @@
                     <img src="/assets/images/image_2.jpg" alt="Fresh delicious Food">
                 </div>
             </section>
-            <section id="gallery" class="gallery">
+           <section id="gallery" class="gallery">
                 <div class="gallery__header">
                     <h2>Our Food Gallery</h2>
-                    <p>Explore Our delicious collections of meals😋</p>
+                    <p>Explore Our delicious collections of meals</p>
                 </div>
                 <div class="gallery__grid">
-                    <div class="gallery__item">
-                        <img src="/assets/images/image_3.jpg" alt="Delicious pizza">
-                    </div>
-                    <div class="gallery__item">
-                        <div class="gallery__item">
-                        <img src="/assets/images/image_4.jpg" alt="Fresh burger">
-                    </div>
-                    <div class="gallery__item">
-                        <div class="gallery__item">
-                        <img src="/assets/images/image_5.jpg" alt="Fresh Pasta">
-                    </div>
-                    <div class="gallery__item">
-                        <div class="gallery__item">
-                        <img src="/assets/images/image_6.jpg" alt="Healthy Salad">
-                    </div>
-                </div>
+                   </div>
             </section>
-            <section id="features" class="features">
+            
+ <section id="features" class="features">
                 <div class="features__header">
                     <h2>Why Choose Foodly</h2>
                     <p>Everything You need for a perfect food experience</p>
                 </div>
                 <div class="features__grid">
                     <div class="features__item">
-                        <span class="features__icon">🚀</span>
+                        <span class="features__icon">
+                           <i class="fa-solid fa-truck-fast"></i>
+                        </span>
                         <h3>Fast Delivery</h3>
                         <p>Get Your favorite meals delivered quickly</p>
                     </div>
                     <div class="features__item">
-                        <span class="features__icon">🍽</span>
+                        <span class="features__icon">
+                           <i class="fa-solid fa-leaf"></i>
+                        </span>
                         <h3>Fresh Food</h3>
                         <p>Enjoy fresh & delicious meals for every day</p>
                     </div>
                     <div class="features__item">
-                        <span class="features__icon">⭐</span>
+                        <span class="features__icon">
+                          <i class="fa-solid fa-utensils"></i>
+                        </span>
                         <h3>Discover high-quality restaurants& meals</h3>
+                        <p>Discover high-quality restaurants and delicious meals</p>
                     </div>
                     <div class="features__item">
-                        <span class="features__icon">💳</span>
-                        <h3>Easy payment</h3>
+                        <span class="features__icon">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </span>
+                        <h3>Easy Payment</h3>
                         <p>Enjoy simple & secure payment options</p>
                     </div>
                     <div class="features__item">
-                        <span class="features__icon">📍</span>
+                        <span class="features__icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </span>
                         <h3>Live Tracking</h3>
                         <p>Track your Order from restaurant to door</p>
                     </div>
                     <div class="features__item">
-                        <span class="features__icon">🎁</span>
+                        <span class="features__icon">
+                           <i class="fa-solid fa-tags"></i>
+                        </span>
                         <h3>Special Offers</h3>
                         <p>Get exclusive deals & discounts</p>
                     </div>
                     <div class="features__item">
-                        <span class="features__icon">📱</span>
+                        <span class="features__icon">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </span>
                         <h3>Easy Ordering</h3>
                         <p>Order your favorite Food with ease</p>
                     </div>
                     <div class="features__item">
-                        <span class="features__icon">❤</span>
+                      <span class="features__icon">
+                           <i class="fa-solid fa-headset"></i>
+                        </span>
                         <h3>Customer Card</h3>
                         <p>We care about your satisfaction</p>
                     </div>
@@ -184,12 +187,15 @@
     import { initAccordion } from '/js/pages/landing/accordion.js';
     import { initTestimonials } from '/js/pages/landing/testimonials.js';
     import { initExplore } from '/js/pages/landing/explore.js';
+    import { initGallery } from '/js/pages/landing/gallery.js';
+
 
     await initLayout();
 
     initAccordion();
     initTestimonials();
     initExplore();
+    initGallery();
   </script>
 
 </body>
