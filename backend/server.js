@@ -165,8 +165,9 @@ app.post('/api/orders', async (req, res) => {
     // Validate restaurant and menu item IDs
     for (const item of items) {
       if (
-        !mongoose.isValidObjectId(item.restaurantId) ||
-        !mongoose.isValidObjectId(item.menuItemId)
+          !item ||
+          !mongoose.isValidObjectId(item.restaurantId) ||
+          !mongoose.isValidObjectId(item.menuItemId)
       ) {
         return res.status(400).json({
           error: 'Invalid restaurant or menu item ID'
