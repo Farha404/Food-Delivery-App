@@ -1,13 +1,24 @@
 const mongoose = require('mongoose');
 
+
 const orderItemSchema = new mongoose.Schema(
   {
     name: { type: String, required: [true, 'Item name is required'], trim: true },
     price: { type: Number, required: [true, 'Item price is required'], min: 0 },
-    quantity: { type: Number, required: [true, 'Item quantity is required'], min: 1 }
+    quantity: { type: Number, required: [true, 'Item quantity is required'], min: 1 },
+    restaurantId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Restaurant',
+      required: true
+    },
+    menuItemId: {
+      type: mongoose.Schema.Types.ObjectId,
+      required: true
+    }
   },
   { _id: false }
 );
+
 
 // SECOND collection: orders (created by the visitor from the checkout form)
 const orderSchema = new mongoose.Schema(
@@ -21,6 +32,7 @@ const orderSchema = new mongoose.Schema(
       type: [orderItemSchema],
       validate: [(arr) => arr.length > 0, 'An order needs at least one item']
     },
+    deliveryFee: { type: Number, required: true, min: 0, default: 0 },
     total: { type: Number, required: true, min: 0 },
     status: {
       type: String,

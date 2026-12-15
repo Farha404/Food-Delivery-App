@@ -233,6 +233,8 @@ function render() {
           name: i.name,
           price: Number(i.price),
           quantity: i.qty,
+          restaurantId: i.restaurantId,
+          menuItemId: i.id,
         })),
       };
 
@@ -241,45 +243,8 @@ function render() {
       // Clear cart only after successful response
       cart.clear();
 
-      $('#cart').innerHTML = `
-        <div class="empty order-success">
-          <h2>Order #${esc(String(order?._id ?? order?.id ?? ''))} placed!</h2>
-          <p class="muted">Your food is being prepared.</p>
-
-          <div class="order-progress" aria-label="Order progress">
-            <div class="order-progress__step order-progress__step--active">
-              <span class="order-progress__dot"></span>
-              <span>Order placed</span>
-            </div>
-
-            <div class="order-progress__line"></div>
-
-            <div class="order-progress__step">
-              <span class="order-progress__dot"></span>
-              <span>Preparing</span>
-            </div>
-
-            <div class="order-progress__line"></div>
-
-            <div class="order-progress__step">
-              <span class="order-progress__dot"></span>
-              <span>On the way</span>
-            </div>
-
-            <div class="order-progress__line"></div>
-
-            <div class="order-progress__step">
-              <span class="order-progress__dot"></span>
-              <span>Delivered</span>
-            </div>
-          </div>
-
-          <a class="btn btn--primary" href="/pages/restaurants.html">
-            Order more food
-          </a>
-        </div>
-      `;
-
+      // Display the real order status from MongoDB
+      await showOrderTracking(order._id ?? order.id);
     } catch (error) {
       showFormError(
         form,
@@ -292,6 +257,108 @@ function render() {
       console.error('Checkout error:', error);
     }
   });
+}
+
+async function showOrderTracking(orderId) {
+  const container = $('#cart');
+
+  async function loadOrder() {
+    try {
+      const response = await fetch(`/api/orders/${encodeURIComponent(orderId)}`);
+      const order = await response.json();
+
+      if (!response.ok) {
+        throw new Error(order.error || 'Could not retrieve order.');
+      }
+
+      const stages = [
+        'pending',
+        'preparing',
+        'on the way',
+        'delivered'
+      ];
+
+      const currentStage = stages.indexOf(order.status);
+
+      if (order.status === 'cancelled') {
+        container.innerHTML = `
+          <div class="empty order-success">
+            <h2>Order #${esc(String(order._id ?? order.id))}</h2>
+            <p class="muted">Unfortunately, this order was cancelled.</p>
+            <button class="btn btn--primary" id="refresh-order">
+              Refresh status
+            </button>
+            <a class="btn btn--primary" href="/pages/restaurants.html">
+              Order more food
+            </a>
+          </div>
+        `;
+      } else {
+        const labels = [
+          'Order placed',
+          'Preparing',
+          'On the way',
+          'Delivered'
+        ];
+
+        const progressHTML = labels.map((label, index) => `
+          <div class="order-progress__step ${
+            index <= currentStage
+              ? 'order-progress__step--active'
+              : ''
+          }">
+            <span class="order-progress__dot"></span>
+            <span>${label}</span>
+          </div>
+          ${index < labels.length - 1
+            ? '<div class="order-progress__line"></div>'
+            : ''}
+        `).join('');
+
+        container.innerHTML = `
+          <div class="empty order-success">
+            <h2>Order #${esc(String(order._id ?? order.id))}</h2>
+            <p class="muted">
+              ${
+                currentStage === 3
+                  ? 'Your order has been delivered!'
+                  : `Current status: ${esc(order.status)}`
+              }
+            </p>
+
+            <div class="order-progress" aria-label="Order progress">
+              ${progressHTML}
+            </div>
+
+            <button class="btn btn--primary" id="refresh-order">
+              Refresh status
+            </button>
+
+            <a class="btn btn--primary" href="/pages/restaurants.html">
+              Order more food
+            </a>
+          </div>
+        `;
+      }
+
+      $('#refresh-order').addEventListener('click', loadOrder);
+
+    } catch (error) {
+      container.innerHTML = `
+        <div class="empty order-success">
+          <h2>Order placed!</h2>
+          <p class="muted">${esc(error.message)}</p>
+          <button class="btn btn--primary" id="refresh-order">
+            Try again
+          </button>
+        </div>
+      `;
+
+      $('#refresh-order').addEventListener('click', loadOrder);
+    }
+  }
+
+  await loadOrder();
 }
 
 render();
