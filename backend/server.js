@@ -127,26 +127,143 @@ app.get('/api/orders', async (req, res) => {
   }
 });
 
+// GET /api/orders/:id (retrieve one order for tracking)
+app.get('/api/orders/:id', async (req, res) => {
+  try {
+    if (!isValidId(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid order ID' });
+    }
+
+    const order = await Order.findById(req.params.id);
+
+    if (!order) {
+      return res.status(404).json({ error: 'Order not found' });
+    }
+
+    res.json(order);
+  } catch (err) {
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+
 // POST /api/orders   body: { customerName, phone, address, notes?, restaurant?, items: [{name, price, quantity}] }
 // The total is calculated here on the server, so the client cannot fake it.
+
+
 app.post('/api/orders', async (req, res) => {
   try {
     const body = req.body || {};
     const items = Array.isArray(body.items) ? body.items : [];
-    const total = items.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.quantity) || 0), 0);
+
+    if (items.length === 0) {
+      return res.status(400).json({
+        error: 'An order needs at least one item'
+      });
+    }
+
+    // Validate restaurant and menu item IDs
+    for (const item of items) {
+      if (
+        !mongoose.isValidObjectId(item.restaurantId) ||
+        !mongoose.isValidObjectId(item.menuItemId)
+      ) {
+        return res.status(400).json({
+          error: 'Invalid restaurant or menu item ID'
+        });
+      }
+
+      const quantity = Number(item.quantity);
+
+      if (!Number.isInteger(quantity) || quantity < 1) {
+        return res.status(400).json({
+          error: 'Item quantity must be a positive whole number'
+        });
+      }
+    }
+
+    // Get unique restaurant IDs
+    const restaurantIds = [
+      ...new Set(items.map((item) => String(item.restaurantId)))
+    ];
+
+    // Retrieve restaurants from MongoDB
+    const restaurants = await Restaurant.find({
+      _id: { $in: restaurantIds }
+    });
+
+    if (restaurants.length !== restaurantIds.length) {
+      return res.status(400).json({
+        error: 'One or more restaurants were not found'
+      });
+    }
+
+    const restaurantMap = new Map(
+      restaurants.map((restaurant) => [
+        String(restaurant._id),
+        restaurant
+      ])
+    );
+
+    // Retrieve actual menu item prices from MongoDB
+    const verifiedItems = [];
+
+    for (const item of items) {
+      const restaurant = restaurantMap.get(String(item.restaurantId));
+
+      const menuItem = restaurant.menu.find(
+        (dish) => String(dish._id) === String(item.menuItemId)
+      );
+
+      if (!menuItem) {
+        return res.status(400).json({
+          error: 'Menu item was not found in its restaurant'
+        });
+      }
+
+      verifiedItems.push({
+        name: menuItem.name,
+        price: menuItem.price,
+        quantity: Number(item.quantity),
+        restaurantId: restaurant._id,
+        menuItemId: menuItem._id
+      });
+    }
+
+    // Calculate subtotal using verified database prices
+    const subtotal = verifiedItems.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0
+    );
+
+    // Charge each restaurant's delivery fee only once
+    const deliveryFee = restaurants.reduce(
+      (sum, restaurant) => sum + restaurant.deliveryFee,
+      0
+    );
+
+    const total = subtotal + deliveryFee;
 
     const order = await Order.create({
       customerName: body.customerName,
       phone: body.phone,
       address: body.address,
       notes: body.notes,
-      restaurant: body.restaurant,
-      items,
+      restaurant: restaurants.map((r) => r.name).join(', '),
+      items: verifiedItems,
+      deliveryFee,
       total
     });
+
     res.status(201).json(order);
+
   } catch (err) {
-    if (err.name === 'ValidationError') return res.status(400).json({ error: validationMessage(err) });
+    if (err.name === 'ValidationError') {
+      return res.status(400).json({
+        error: validationMessage(err)
+      });
+    }
+
     res.status(500).json({ error: 'Server error' });
   }
 });
