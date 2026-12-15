@@ -1,6 +1,5 @@
 
 import { storage } from './storage.js';
-import { restaurants } from '../mock/data.js';
 
 export const cart = {
   // Return all cart items
@@ -37,10 +36,8 @@ export const cart = {
     const c = storage.getCart();
 
     if (qty <= 0) {
-      // Remove item if quantity reaches 0
       storage.setCart(c.filter((i) => i.id !== id));
     } else {
-      // Update the item's quantity
       storage.setCart(c.map((i) => (i.id === id ? { ...i, qty } : i)));
     }
   },
@@ -50,15 +47,28 @@ export const cart = {
     storage.setCart(storage.getCart().filter((i) => i.id !== id));
   },
 
-  // Calculate delivery fee for the restaurant(s) in the cart
+  // Calculate delivery fee once per restaurant
   deliveryFee() {
     const items = storage.getCart();
-    const restaurantIds = [...new Set(items.map((i) => i.restaurantId))];
+    const feesByRestaurant = new Map();
 
-    return restaurantIds.reduce((sum, id) => {
-      const restaurant = restaurants.find((r) => r.id === id);
-      return sum + (Number(restaurant?.deliveryFee) || 0);
-    }, 0);
+    items.forEach((item) => {
+      if (item.restaurantId == null) return;
+
+      const restaurantId = String(item.restaurantId);
+
+      if (!feesByRestaurant.has(restaurantId)) {
+        feesByRestaurant.set(
+          restaurantId,
+          Number(item.deliveryFee) || 0
+        );
+      }
+    });
+
+    return [...feesByRestaurant.values()].reduce(
+      (sum, fee) => sum + fee,
+      0
+    );
   },
 
   // Calculate final price including delivery
