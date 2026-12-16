@@ -63,7 +63,7 @@
   position: absolute;
   inset: 0;
   opacity: 0.08;
-  background: url("/assets/images/testimonials/texture.png") center / cover no-repeat;
+  background: url("/assets/images/texture.png") center / cover no-repeat;
   pointer-events: none;
 }
 
@@ -72,14 +72,15 @@
 }
 
 .testimonial-avatar {
-  width: 89.065px;
-  height: 89.065px;
-  margin: 0 -7.42px -14.84px -7.42px;
-  background: var(--avatar-light) center / 100% 100% no-repeat;
-}
-
-[data-theme="dark"] .testimonial-avatar {
-  background-image: var(--avatar-dark);
+  display: block;
+  width: 74.22px;
+  height: 74.22px;
+  box-sizing: border-box;
+  border: 1.8555px solid var(--avatar-border);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 25%;
+  box-shadow: 0 7.422px 7.422px rgba(0, 0, 0, 0.08);
 }
 
 .testimonial-info {
@@ -125,7 +126,7 @@
 .testimonial-stars {
   width: 77px;
   height: 15.4px;
-  background: url("/assets/icons/testimonials/star.svg") left center / 15.4px 15.4px repeat-x;
+  background: url("/assets/icons/star.svg") left center / 15.4px 15.4px repeat-x;
 }
 
 .testimonial-date {
@@ -215,13 +216,13 @@
 .testimonial-prev {
   right: 50px;
   top: 39px;
-  -webkit-mask-image: url("/assets/icons/testimonials/arrow-left.svg");
-  mask-image: url("/assets/icons/testimonials/arrow-left.svg");
+  -webkit-mask-image: url("/assets/icons/arrow-left.svg");
+  mask-image: url("/assets/icons/arrow-left.svg");
 }
 
 .testimonial-next {
   right: 0;
   top: 39px;
-  -webkit-mask-image: url("/assets/icons/testimonials/arrow-right.svg");
-  mask-image: url("/assets/icons/testimonials/arrow-right.svg");
+  -webkit-mask-image: url("/assets/icons/arrow-right.svg");
+  mask-image: url("/assets/icons/arrow-right.svg");
 }

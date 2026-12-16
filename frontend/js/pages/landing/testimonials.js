@@ -1,17 +1,15 @@
 const REVIEWS = [
-  { name: "Farah",  avatar: "avatar-1", text: "Amazing food and excellent service! Everything arrived fresh and delicious. I'll definitely order again." },
-  { name: "Yasmin", avatar: "avatar-2", text: "Great variety of restaurants and a very smooth ordering experience. Foodly makes ordering so easy!" },
-  { name: "Mariam", avatar: "avatar-1", text: "Foodly made ordering my favorite meals so simple and convenient. I love it!" },
-  { name: "Sara",   avatar: "avatar-2", text: "Fast delivery and the food was still hot when it arrived. Highly recommended." },
-  { name: "Nour",   avatar: "avatar-1", text: "Easy to use, lots of choices and great offers. My go-to app for dinner." }
+  { name: "Farah",  avatar: "avatar-1.jpg", text: "Amazing food and excellent service! Everything arrived fresh and delicious. I'll definitely order again." },
+  { name: "Yasmin", avatar: "avatar-2.jpg", text: "Great variety of restaurants and a very smooth ordering experience. Foodly makes ordering so easy!" },
+  { name: "Mariam", avatar: "avatar-3.jpg", text: "Foodly made ordering my favorite meals so simple and convenient. I love it!" },
+  { name: "Sara",   avatar: "avatar-4.jpg", text: "Fast delivery and the food was still hot when it arrived. Highly recommended." },
+  { name: "Nour",   avatar: "avatar-5.jpg", text: "Easy to use, lots of choices and great offers. My go-to app for dinner." }
 ];
 
 function cardTemplate(r) {
-  const dir = "/assets/images/testimonials";
   return `
     <article class="testimonial-card">
-      <div class="testimonial-avatar" role="img" aria-label="${r.name}"
-           style="--avatar-light:url('${dir}/${r.avatar}-light.png'); --avatar-dark:url('${dir}/${r.avatar}-dark.png')"></div>
+      <img class="testimonial-avatar" src="/assets/images/${r.avatar}" alt="${r.name}">
       <div class="testimonial-info">
         <h3 class="testimonial-name">${r.name}</h3>
         <p class="testimonial-meta"><span>Local Guide</span><strong>27 reviews</strong></p>
@@ -21,7 +19,7 @@ function cardTemplate(r) {
         </div>
       </div>
       <p class="testimonial-text">${r.text}</p>
-      <span class="testimonial-badge"><img src="/assets/icons/testimonials/google-g.svg" alt="Google"></span>
+      <span class="testimonial-badge"><img src="/assets/icons/google-g.svg" alt="Google"></span>
     </article>`;
 }
 

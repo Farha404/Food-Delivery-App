@@ -27,7 +27,7 @@ export function initAccordion() {
     <div class="accordion-section">
 
       <div class="accordion-image">
-        <img class="accordion-photo" src="/assets/images/image_1.jpg" alt="Delicious food prepared with care">
+        <img class="accordion-photo" src="/assets/images/image_6.jpg" alt="Delicious food prepared with care">
         <img class="accordion-award" src="/assets/icons/award.svg" alt="" aria-hidden="true">
       </div>
 
