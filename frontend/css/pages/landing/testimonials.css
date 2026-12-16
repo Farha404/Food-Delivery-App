@@ -72,14 +72,18 @@
 }
 
 .testimonial-avatar {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 74.22px;
   height: 74.22px;
   box-sizing: border-box;
-  border: 1.8555px solid var(--avatar-border);
   border-radius: 50%;
-  object-fit: cover;
-  object-position: center 25%;
+  background: var(--primary);
+  color: var(--primary-text);
+  font-family: var(--font-body);
+  font-size: 30px;
+  font-weight: var(--fw-bold);
   box-shadow: 0 7.422px 7.422px rgba(0, 0, 0, 0.08);
 }
 

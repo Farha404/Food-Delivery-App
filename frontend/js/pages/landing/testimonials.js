@@ -9,8 +9,7 @@ const REVIEWS = [
 function cardTemplate(r) {
   return `
     <article class="testimonial-card">
-      <img class="testimonial-avatar" src="/assets/images/${r.avatar}" alt="${r.name}">
-      <div class="testimonial-info">
+      <div class="testimonial-avatar" aria-hidden="true">${r.name.charAt(0)}</div>      <div class="testimonial-info">
         <h3 class="testimonial-name">${r.name}</h3>
         <p class="testimonial-meta"><span>Local Guide</span><strong>27 reviews</strong></p>
         <div class="testimonial-rating">
