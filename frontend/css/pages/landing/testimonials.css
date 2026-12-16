@@ -63,7 +63,6 @@
   position: absolute;
   inset: 0;
   opacity: 0.08;
-  background: url("/assets/images/texture.png") center / cover no-repeat;
   pointer-events: none;
 }
 
