@@ -1,129 +1,90 @@
 #who-we-are {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    align-items: center;
-    gap: 70px;
-    padding: 100px 6%;
-    background-color: var(--bg);
-    color: var(--text);
+  display: grid;
+  grid-template-columns: 194px 288px 519px;
+  gap: 56px;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 0 158px;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
-
-
-.who-we-are__content {
-    max-width: 500px;
-}
-
-
-
+/* Badge: yellow frame with a notch on the top and bottom edge */
 .who-we-are__badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 22px;
-    margin-bottom: 28px;
-    color: var(--accent);
-    background: rgba(214, 180, 119, 0.10);
-    border: 1px solid var(--accent);
-    border-radius: 4px;
-    font-family: 'Manrope', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
+  position: relative;
+  box-sizing: border-box;
+  width: 194px;
+  height: 143.7px;
+  padding-left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 4px solid var(--badge-border);
+  color: var(--badge-text);
 }
 
+.who-we-are__badge::before,
+.who-we-are__badge::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 75px;
+  height: 35px;
+  transform: translateX(-50%);
+  background: var(--bg);
+}
+.who-we-are__badge::before { top: -21px; }
+.who-we-are__badge::after  { bottom: -21px; }
 
-.who-we-are__content h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 4vw, 48px);
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--text);
-    margin-bottom: 25px;
+.who-we-are__number {
+  font-family: 'Raleway', sans-serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
 }
 
-
-
-.who-we-are__content p {
-    font-family: 'Manrope', sans-serif;
-    font-size: 15px;
-    line-height: 2;
-    color: var(--muted);
-    margin-bottom: 30px;
+.who-we-are__years {
+  font-family: 'Old Standard TT', serif;
+  font-size: 16.6px;
+  line-height: 17.8px;
+  letter-spacing: -0.31px;
+  text-transform: lowercase;
 }
 
-
-
-.who-we-are__content .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 30px;
-    background-color: var(--primary);
-    color: #ffffff;
-    border: 1px solid var(--primary);
-    border-radius: 4px;
-    text-decoration: none;
-    font-family: 'Manrope', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    transition: all 0.3s ease;
+/* Heading column */
+.section-label {
+  display: block;
+  margin-bottom: 13px;
+  font-family: 'Raleway', sans-serif;
+  font-size: 17px;
+  line-height: 31.37px;
+  letter-spacing: 3px;
+  color: var(--section-label);
 }
 
-.who-we-are__content .btn:hover {
-    background-color: transparent;
-    color: var(--primary);
-    transform: translateY(-3px);
+.who-we-are__title h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  line-height: 42px;
+  letter-spacing: -0.55px;
+  color: var(--text);
 }
 
-
-.who-we-are__image {
-    position: relative;
-    width: 100%;
+/* Paragraph column */
+.who-we-are__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 31.37px;
+  color: var(--text);
 }
 
-.who-we-are__image::before {
-    content: "";
-    position: absolute;
-    top: -15px;
-    right: -15px;
-    width: 45%;
-    height: 45%;
-    border-top: 2px solid var(--accent);
-    border-right: 2px solid var(--accent);
-    pointer-events: none;
-}
-
-.who-we-are__image img {
-    display: block;
-    width: 100%;
-    height: 420px;
-    object-fit: cover;
-    border-radius: 4px;
-    position: relative;
-    z-index: 1;
-}
-
-
-@media (max-width: 768px) {
-
-    #who-we-are {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        padding: 75px 6%;
-    }
-
-    .who-we-are__content {
-        max-width: 100%;
-    }
-
-    .who-we-are__image img {
-        height: 320px;
-    }
-
-    .who-we-are__image::before {
-        right: -8px;
-        top: -8px;
-    }
-
+@media (max-width: 1200px) {
+  #who-we-are {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 40px;
+    padding: 75px 6%;
+  }
 }

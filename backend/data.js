@@ -9,6 +9,7 @@ module.exports = [
     etaMin: 25,
     deliveryFee: 15,
     image: '/assets/images/resto_1.jpg',
+    galleryImage: '/assets/images/image_5.jpg',
     isOpen: true,
     menu: [
       { name: 'Koshary Large', description: 'Rice, lentils, pasta, crispy onions', price: 45, category: 'Mains', image: '/assets/images/dish-101.jpg' },
@@ -25,6 +26,7 @@ module.exports = [
     etaMin: 30,
     deliveryFee: 20,
     image: '/assets/images/resto_2.jpg',
+    galleryImage: '/assets/images/image_2.jpg',
     isOpen: true,
     menu: [
       { name: 'Classic Cheeseburger', description: 'Beef patty, cheddar, pickles', price: 95, category: 'Burgers', image: '/assets/images/dish-201.jpg' },
@@ -41,6 +43,7 @@ module.exports = [
     etaMin: 35,
     deliveryFee: 25,
     image: '/assets/images/resto_3.jpg',
+    galleryImage: '/assets/images/image_3.jpg',
     isOpen: true,
     menu: [
       { name: 'Margherita', description: 'Tomato, mozzarella, basil', price: 120, category: 'Pizza', image: '/assets/images/dish-301.jpg' },
@@ -57,6 +60,7 @@ module.exports = [
     etaMin: 40,
     deliveryFee: 30,
     image: '/assets/images/resto_4.jpg',
+    galleryImage: '/assets/images/image_4.jpg',
     isOpen: true,
     menu: [
       { name: 'Salmon Roll (8 pcs)', description: 'Fresh salmon, avocado, nori', price: 150, category: 'Sushi', image: '/assets/images/dish-401.jpg' },

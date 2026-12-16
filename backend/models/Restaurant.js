@@ -20,6 +20,7 @@ const restaurantSchema = new mongoose.Schema(
     etaMin: { type: Number, min: 0, default: 30 }, // delivery time in minutes
     deliveryFee: { type: Number, min: 0, default: 0 },
     image: { type: String, trim: true, default: '' },
+    galleryImage: { type: String, trim: true, default: '' },
     isOpen: { type: Boolean, default: true },
     menu: { type: [menuItemSchema], default: [] }
   },
