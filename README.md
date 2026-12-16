@@ -94,12 +94,6 @@ Base URL: `http://localhost:3000`
 | GET | `/api/orders/:id` | Get one order (used for order tracking) |
 | POST | `/api/orders` | Create an order. Body: `customerName`, `phone`, `address`, optional `notes`, and `items: [{ restaurantId, menuItemId, quantity }]`. The server reads the real prices from the database and calculates the delivery fee and total, so the client cannot fake them. |
 
-### Errors
-
-- **400**: missing or invalid data, or an invalid id (for example, `{ "error": "Invalid restaurant id" }`)
-- **404**: restaurant or order not found, or unknown `/api` route
-- **500**: unexpected server error
-
 ## Database
 
 - **Restaurant** (main collection): name, cuisine, description, rating, delivery time, delivery fee, image, open status, and an embedded menu (each dish has a name, description, price, category and image).
