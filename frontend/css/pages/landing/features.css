@@ -1,120 +1,82 @@
+/* Why Choose Us — Figma frames "Our Services" (light 5:412 / dark 5:14) */
+
 #features {
-padding: 100px 6%;
-background-color: var(--bg);
-color: var(--text);
-text-align: center;
+  padding: 120px 70px 133px;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
-.features__header {
-margin-bottom: 60px;
+.features__top {
+  display: grid;
+  grid-template-columns: 281px repeat(3, 278px);
+  column-gap: 6px;
 }
 
-.features__header h2 {
-font-family: 'Playfair Display', serif;
-font-size: clamp(30px, 4vw, 46px);
-font-weight: 700;
-color: var(--text);
-margin-bottom: 18px;
+.features__intro {
+  width: 265px;
+  margin-left: 10px;
 }
 
-.features__header p {
-font-family: 'Manrope', sans-serif;
-font-size: 15px;
-line-height: 1.8;
-color: var(--muted);
+.features__label {
+  font-family: var(--font-label);
+  font-size: 14.917px;
+  font-weight: var(--fw-regular);
+  line-height: 27.527px;
+  letter-spacing: 2.6325px;
+  text-transform: capitalize;
+  color: var(--section-label);
 }
 
-.features__header::after {
-content: "";
-display: block;
-width: 65px;
-height: 2px;
-background-color: var(--accent);
-margin: 22px auto 0;
+.features__title {
+  margin-top: 8px;
+  font-family: var(--font-heading);
+  font-size: 22.815px;
+  font-weight: var(--fw-bold);
+  line-height: 36.854px;
+  letter-spacing: -0.4787px;
+  text-transform: capitalize;
+  color: var(--text);
 }
 
 .features__grid {
-display: grid;
-grid-template-columns: repeat(4, minmax(0, 1fr));
-gap: 25px;
+  display: grid;
+  grid-template-columns: repeat(4, 278px);
+  column-gap: 9px;
+  row-gap: 107px;
+  margin-top: 90px;
 }
 
 .features__item {
-padding: 35px 22px;
-background-color: var(--card-bg);
-border: 1px solid var(--border);
-border-radius: 5px;
-transition: all 0.35s ease;
-}
-
-.features__item:hover {
-transform: translateY(-7px);
-border-color: var(--accent);
-box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 278px;
+  text-align: center;
 }
 
 .features__icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    margin: 0 auto 15px;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    font-size: 20px;
-    color: var(--accent);
-    transition: all 0.35s ease;
+  display: block;
 }
-
-.features__icon i {
-    font-size: 20px;
-    color: var(--accent);
-}
-
-.features__item:hover .features__icon {
-    transform: translateY(-3px);
-}
-
-
 
 .features__item h3 {
-font-family: 'Manrope', sans-serif;
-font-size: 17px;
-font-weight: 700;
-color: var(--text);
-margin-bottom: 14px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: var(--fw-bold);
+  line-height: 31.37px;
+  color: var(--text);
 }
 
 .features__item p {
-font-family: 'Manrope', sans-serif;
-font-size: 13px;
-line-height: 1.9;
-color: var(--muted);
+  width: 231px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: var(--fw-regular);
+  line-height: 19px;
+  text-transform: lowercase;
+  color: var(--text);
 }
 
-@media (max-width: 992px) {
-
-.features__grid {  
-    grid-template-columns: repeat(2, minmax(0, 1fr));  
-}
-
-}
-
-@media (max-width: 576px) {
-
-#features {  
-    padding: 75px 6%;  
-}  
-
-.features__grid {  
-    grid-template-columns: 1fr;  
-    gap: 18px;  
-}  
-
-.features__item {  
-    padding: 30px 20px;  
-}
-
+.features__item p::first-letter {
+  text-transform: uppercase;
 }

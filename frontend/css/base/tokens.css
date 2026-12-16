@@ -9,6 +9,7 @@
   --font-body: "Manrope",  sans-serif;
   --font-logo: "Playfair Display SC", serif;
   --font-nav: "EB Garamond", serif;
+  --font-label: "Raleway", sans-serif;
 
    /*----Weight----*/
   --fw-regular: 400;
@@ -65,6 +66,8 @@
   --accordion-bg:#78787817;    /*bg color for popular questions user ask and the answer*/
   --review-card-bg: #1D1D1D08; /* background for cards like what customer says about us*/
   --slider-control: #1D1D1D;
+  --google-badge-bg: #1D1D1D;
+  --google-badge-border: #1D1D1D;
 
 /*----call-to-action-----*/
 --cta-bg:#1D1D1D1A;/*background*/
@@ -113,6 +116,8 @@
   --accordion-bg:#FFFFFF17;    /*bg color for popular questions user ask and the answer*/
   --review-card-bg: #FFFFFF3D; /* background for cards like what customer says about us*/
   --slider-control: #FFFFFF;
+  --google-badge-bg: #FFFFFF;
+  --google-badge-border: #EAEAEA;
 
  /*----call-to-action-----*/
  --cta-bg:#FFFFFF1A;/*background*/
