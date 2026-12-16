@@ -13,6 +13,8 @@ const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/foodly';
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.get('/favicon.ico', (req, res) => res.status(204).end());
+
 
 // Serve the frontend from the same server: open http://localhost:3000
 app.use(express.static(path.join(__dirname, '..', 'frontend')));

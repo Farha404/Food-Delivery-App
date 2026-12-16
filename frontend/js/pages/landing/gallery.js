@@ -14,19 +14,25 @@ export async function initGallery() {
 
         galleryGrid.innerHTML = '';
 
-        restaurants.slice(0, 4).forEach((restaurant) => {
+        // Only restaurants that have a gallery photo, in photo order (image_2 ... image_5)
+const featured = restaurants
+    .filter((restaurant) => restaurant.galleryImage)
+    .sort((a, b) => a.galleryImage.localeCompare(b.galleryImage))
+    .slice(0, 4);
+
+featured.forEach((restaurant) => {
             const card = document.createElement('div');
             card.className = 'gallery__item';
 
             // Restaurant image
             const image = document.createElement('img');
-            image.src = restaurant.image;
+            image.src = restaurant.galleryImage;
             image.alt = restaurant.name || 'Restaurant';
             image.loading = 'lazy';
 
             // Restaurant name
             const name = document.createElement('h3');
-            name.className = 'visually-hidden';
+            name.className = 'gallery__name';
             name.textContent = restaurant.name;
 
             // Restaurant cuisine

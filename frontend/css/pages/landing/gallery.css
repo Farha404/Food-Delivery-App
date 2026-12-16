@@ -1,55 +1,21 @@
 #gallery {
-    padding: 100px 6%;
-    background-color: var(--surface);
+    padding: 0 0 112px;
+    background-color: var(--bg);
     color: var(--text);
-    text-align: center;
-}
-
-.gallery__header {
-    margin-bottom: 55px;
-}
-
-.gallery__header h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(30px, 4vw, 46px);
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 18px;
-}
-
-.gallery__header p {
-    font-family: 'Manrope', sans-serif;
-    font-size: 15px;
-    line-height: 1.8;
-    color: var(--muted);
-}
-
-.gallery__header::after {
-    content: "";
-    display: block;
-    width: 65px;
-    height: 2px;
-    background-color: var(--accent);
-    margin: 22px auto 0;
 }
 
 .gallery__grid {
     display: grid;
-    grid-template-columns: repeat(4, 245px);
+    grid-template-columns: repeat(4, 254px);
     justify-content: center;
-    gap: 22px;
-    align-items: stretch;
+    gap: 38px;
 }
 
 .gallery__item {
     position: relative;
-    width: 245px;
+    width: 254px;
     height: 373px;
     overflow: hidden;
-    background-color: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    transition: all 0.4s ease;
 }
 
 .gallery__item img {
@@ -60,28 +26,43 @@
     transition: transform 0.6s ease;
 }
 
-.gallery__item:hover {
-    border-color: var(--accent);
-    transform: translateY(-7px);
+/* dark layer over the photo (Figma: black at 20%) */
+.gallery__item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
 }
 
 .gallery__item:hover img {
     transform: scale(1.08);
 }
 
+/* restaurant name, centered on the photo */
+.gallery__name {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    line-height: 31.37px;
+    color: var(--hero-text);
+    pointer-events: none;
+}
+
 @media (max-width: 1100px) {
     .gallery__grid {
-        grid-template-columns: repeat(2, 245px);
+        grid-template-columns: repeat(2, 254px);
     }
 }
 
 @media (max-width: 576px) {
-    #gallery {
-        padding: 75px 6%;
-    }
-
     .gallery__grid {
-        grid-template-columns: 245px;
+        grid-template-columns: 254px;
         gap: 20px;
     }
 }
